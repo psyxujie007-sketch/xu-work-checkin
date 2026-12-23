@@ -12,15 +12,192 @@
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:var(--shadow);min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.metric{padding:16px 18px;min-height:110px}.metric .value{font-size:30px;line-height:1.25;font-weight:750;color:var(--dark);margin:6px 0 4px;font-variant-numeric:tabular-nums}.tint-purple{background:#f0e9f6;border-color:#e4d8ed}.tint-green{background:var(--sage);border-color:#d6e8dd}.tint-blue{background:var(--blue);border-color:#dae3f2}.tint-rose{background:var(--rose);border-color:#eedbe1}.sectionhead{margin:25px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--ink);padding:8px 13px;font-weight:600;white-space:nowrap;line-height:1.5}.btn:hover{border-color:#c1afce;background:#faf7fb}.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}.btn.primary:hover{background:#65467b}.btn.danger{color:#a84d62}.btn.small{font-size:12px;padding:5px 9px}.btn.icon{padding:6px 10px}.tag{display:inline-block;border-radius:5px;padding:2px 7px;font-size:11px;color:#73568a;background:var(--soft);line-height:1.65;white-space:nowrap}.tag.green{background:var(--sage);color:var(--green)}.tag.rose{background:var(--rose);color:#a4546a}.tag.neutral{background:#f1f0f3;color:#6c6671}.empty{border:1px dashed #e2dae7;border-radius:10px;padding:24px 12px;text-align:center;color:var(--muted)}.notice{padding:11px 14px;border:1px solid #e0d7eb;border-radius:9px;background:#f5effa;color:#604a72}.notice.warn{background:#fff8ee;border-color:#eddcc7;color:#8a6030}.notice.ok{background:#edf5ef;border-color:#d8e8dc;color:#4a7258}.divider{height:1px;background:var(--line);margin:13px 0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:4px;min-width:0}.field>span{font-size:12px;font-weight:650;color:#6e6577}.full{grid-column:1/-1}.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.task .taskbody{flex:1;min-width:0}.tasktitle{font-weight:650;word-break:break-word}.task.done .tasktitle{text-decoration:line-through;color:var(--muted)}.projectline{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.projectline:last-child{border:0}.projectline>div:first-child{flex:1;min-width:0}.project-card{display:grid;gap:10px}.project-card h3{word-break:break-word}.project-card .projectdescription{white-space:pre-wrap;overflow-wrap:anywhere}.progress{height:7px;border-radius:10px;background:#eee9f1;overflow:hidden}.progress>i{height:100%;background:var(--primary);display:block;border-radius:10px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}.table th{font-size:12px;color:#706579;background:#f5f1f7;padding:11px}.table td{padding:12px 11px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.table tr:last-child td{border:0}.table .actions{display:flex;gap:6px;justify-content:flex-end;white-space:nowrap}.filter{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.filter>input,.filter>select{flex:1;min-width:140px}.checkchips{display:flex;gap:8px;flex-wrap:wrap}.chip{display:flex;gap:6px;align-items:center;padding:7px 10px;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:12px}.chip:has(input:checked){background:var(--soft);border-color:#cdbbd9}.netbox{padding:12px;border-radius:8px;background:#f3edf7;display:flex;align-items:center;justify-content:space-between;color:var(--dark)}details{border:1px solid var(--line);border-radius:10px;padding:13px}summary{cursor:pointer;font-weight:650;color:var(--dark)}details[open] summary{margin-bottom:12px}.chart{height:142px;display:flex;align-items:flex-end;gap:12px;padding-top:15px}.barcol{height:100%;flex:1;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:5px;min-width:0}.bar{width:min(45px,70%);min-height:3px;background:#a38ab8;border-radius:5px 5px 0 0}.barcol span{font-size:11px;color:var(--muted)}.timeline{display:grid;gap:15px}.entry{border-left:3px solid #bda9cc;padding:8px 14px;background:#faf8fc;border-radius:0 8px 8px 0;word-break:break-word}.entry p{white-space:pre-wrap}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.tabs button{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:7px;color:var(--muted)}.tabs button.active{background:var(--primary);border-color:var(--primary);color:white}.pillnote{font-size:12px;color:var(--muted);min-height:20px}.mobile-nav{display:none}
 dialog{width:min(730px,calc(100% - 24px));max-height:90vh;border:1px solid var(--line);border-radius:15px;padding:0;color:var(--ink);box-shadow:0 24px 95px #281b3c30}dialog::backdrop{background:#2e233f60}dialog .dialoghead{position:sticky;top:0;z-index:2;background:#fff;padding:18px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}dialog .dialogbody{padding:20px}dialog .dialogfooter{padding:15px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:#fff}.login{position:fixed;inset:0;z-index:99;background:radial-gradient(ellipse at 20% 0%,#75548d 0,#372944 62%,#2c2336 100%);display:grid;place-items:center;padding:24px}.login-card{width:min(410px,100%);background:#fffffffa;padding:32px;border-radius:18px;box-shadow:0 20px 90px #1d122b45}.login-card .mark{margin-bottom:19px}.login-card h1{color:var(--dark);margin-bottom:7px}.login-card form{display:grid;gap:9px;margin-top:24px}.login-card .btn{width:100%;padding:11px}.login-card p{color:var(--muted);font-size:13px}.toast{position:fixed;bottom:20px;right:20px;z-index:120;max-width:min(430px,90vw);background:#44354f;color:white;padding:12px 17px;border-radius:10px;box-shadow:0 6px 24px #0002;white-space:pre-wrap}.vaultbox{max-width:700px;margin:auto}
 @media(max-width:1100px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:24px}.shell{grid-template-columns:210px minmax(0,1fr)}}@media(max-width:750px){.shell{display:block}.sidebar{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line);display:none}.sidebar.open{display:flex}.mobile-nav{display:inline-block}.topbar{height:65px;padding:0 15px}.content{padding:20px 12px 35px}.grid.two,.grid.three{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.pagehead{display:block}.pagehead>.row{margin-top:10px}.panel{padding:15px}.table{min-width:580px}.brand h2{font-size:15px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 旧版视觉主题：保留原始色值、章节配色与星空登录页 */
+:root{
+  --bg:#F7F4FA;--panel:#FFFDFF;--ink:#3D3546;--muted:#827789;
+  --line:#DDD3E6;--primary:#72558A;--dark:#4B3C5C;--soft:#F1ECF5;
+  --sage:#E9F4EE;--green:#4F7D65;--blue:#E9F1FA;--rose:#FBE8EF;
+  --orange:#B36B3F;--shadow:0 8px 24px rgba(88,66,108,.09);
+}
+body{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1{font-size:28px;letter-spacing:.5px}
+.sidebar{
+  background:linear-gradient(180deg,#F0E8F5 0%,#F7F1FA 55%,#F7F4FA 100%);
+  border-color:#D8C9E3;
+}
+.brand .mark{background:linear-gradient(135deg,#5F3F78,#8A67A3);box-shadow:0 4px 12px #5F3F7826}
+.brand h2{color:#5B426D}
+.navlabel{color:#8B749B;font-size:11px;letter-spacing:.6px}
+.nav{gap:6px}
+.nav button{color:#5F506C;border:1px solid transparent;font-weight:700}
+.nav button[data-nav=overview]{background:#E9DFF1}
+.nav button[data-nav=daily]{background:#F5E5EC}
+.nav button[data-nav=projects]{background:#E8F1EC}
+.nav button[data-nav=dissertation]{background:#E9DFF1}
+.nav button[data-nav=literature]{background:#F4EBDD}
+.nav button[data-nav=papers]{background:#E9F1FA}
+.nav button[data-nav=counseling]{background:#F5E5EC}
+.nav button[data-nav=history]{background:#E8F1EC}
+.nav button[data-nav=backup]{background:#F4EBDD}
+.nav button:hover:not(.active){filter:brightness(.97);border-color:#CBB8DB}
+.nav button.active{background:#6D4D84!important;color:#fff;box-shadow:0 4px 12px rgba(94,63,120,.18)}
+.bottom .btn{border-color:#C7B2D5;background:#FFF9FF;color:#6D4D84}
+.topbar{background:linear-gradient(135deg,#5F3F78,#8A67A3);border:0;box-shadow:var(--shadow);color:#fff}
+.topbar h3{color:#fff;font-size:20px}
+.topbar .crumb,.topbar .muted{color:#F1E5F7}
+.topbar .btn.primary{border-color:#E8D9F2;background:#F2E8F8;color:#644A78}
+.topbar .btn.primary:hover{background:#fff}
+.topbar .mobile-nav{background:#F2E8F8;color:#644A78;border-color:#E8D9F2}
+.btn{border-color:#CDBAD9;color:#72558A;background:#FFFDFF}
+.btn.primary{background:#72558A;color:white;border-color:#72558A}
+.btn.primary:hover{background:#624579}
+.btn.danger{color:#9A5A72;border-color:#E4CAD3}
+.panel{border-radius:14px;box-shadow:var(--shadow);background:#FFFDFF}
+.pagehead{background:linear-gradient(90deg,#EEE4F4,#F7F1FA);border:1px solid #E3D6EB;border-left:5px solid #8A67A3;border-radius:10px;padding:16px 18px}
+.pagehead h1,.sectionhead h2{color:#5B426D}
+.pagehead p{color:#786A83}
+.sectionhead{background:linear-gradient(90deg,#EEE4F4,#F7F1FA);border-left:5px solid #8A67A3;border-radius:10px;padding:10px 12px}
+.panelhead h2,.panelhead h3{color:#5B426D}
+.panelhead{padding-bottom:11px;border-bottom:1px solid rgba(126,101,148,.15)}
+.metric .value{font-size:28px;font-weight:700}
+/* 原首页四张统计卡的色序与色值。 */
+.grid.four>.metric:nth-child(1){background:#F1E6F7;border-color:#DFCBEA}
+.grid.four>.metric:nth-child(2){background:#FBE8EF;border-color:#F0CEDB}
+.grid.four>.metric:nth-child(3){background:#E9F1FA;border-color:#CFDFF1}
+.grid.four>.metric:nth-child(4){background:#E9F4EE;border-color:#D0E5D8}
+.grid.four>.metric:nth-child(1) .value{color:#704C88}
+.grid.four>.metric:nth-child(2) .value{color:#9B5873}
+.grid.four>.metric:nth-child(3) .value{color:#4F7095}
+.grid.four>.metric:nth-child(4) .value{color:#4F7D65}
+.tag{border-radius:999px;background:#EDE7F2;color:#6E5A86;font-weight:700}
+.tag.green{background:#DDEEE4;color:#4F7D65}
+.tag.rose{background:#F8E5ED;color:#9B5873}
+.tag.neutral{background:#EDE7F2;color:#776A82}
+.table th{background:#E8DDF0;color:#563D68}
+.table tbody tr:nth-child(even){background:#FBF8FD}
+.table tbody tr:hover{background:#F3ECF7}
+.table td{border-color:#DDD3E6}
+.empty{background:#FFFFFF55;border-color:#DDD3E6}
+.progress{background:#E6DEED}
+.progress>i{background:#8A67A3}
+.bar{background:linear-gradient(180deg,#8A67A3,#D0B6E2)}
+.barcol:nth-child(2n) .bar{background:linear-gradient(180deg,#B47794,#F0CEDB)}
+.netbox{background:#F0E7F6;border:1px solid #D9C9E4;color:#634D73}
+.notice{background:#F0E7F6;border-color:#D9C9E4;color:#634D73}
+.notice.warn{background:#FFF8EC;border-color:#E9D7B5;color:#765D2F}
+.notice.ok{background:#E9F4EE;border-color:#D0E5D8}
+/* 进入工作站后各区域为旧版同系淡彩，而不是单调的白底。 */
+#content[data-page=overview] .grid.two>.panel:nth-child(1){background:#FFF4F6;border-color:#F2D8DE}
+#content[data-page=overview] .grid.two>.panel:nth-child(2){background:#F0F7FB;border-color:#CEE1EC}
+#content[data-page=overview] .grid.two:last-child>.panel:nth-child(1){background:#F1F8F2;border-color:#CFE4D4}
+#content[data-page=overview] .grid.two:last-child>.panel:nth-child(2){background:#FFFBEF;border-color:#EDE3BF}
+#content[data-page=daily] .grid.two>.panel:nth-child(1){background:#FFF4F6;border-color:#F2D8DE}
+#content[data-page=daily] .grid.two>.panel:nth-child(2){background:linear-gradient(135deg,#FCF8FD,#F3F6FB);border-color:#D4D9ED}
+#content[data-page=daily]>.panel{background:#F7F2FB;border-color:#E2D4EE}
+#content[data-page=daily] details{background:#FFFDFF;border-color:#DDD3E6}
+#content[data-page=daily] .notice{background:#FFF8EC;border-color:#E9D7B5;color:#765D2F}
+#content[data-page=projects] .pagehead{background:linear-gradient(90deg,#DBEEE0,#F1F8F2);border-color:#CFE4D4;border-left-color:#4E8863}
+#content[data-page=literature] .pagehead{background:linear-gradient(90deg,#F5EECF,#FFFBEF);border-color:#EDE3BF;border-left-color:#9A7C2F}
+#content[data-page=literature]>.panel{background:#FFFBEF;border-color:#EDE3BF}
+#content[data-page=literature] .table th{background:#F5EECF;color:#80672A}
+#content[data-page=papers] .pagehead{background:linear-gradient(90deg,#DBEAF3,#F0F7FB);border-color:#CEE1EC;border-left-color:#4D7FA0}
+#content[data-page=papers]>.panel{background:#F0F7FB;border-color:#CEE1EC}
+#content[data-page=papers] .table th{background:#DBEAF3;color:#456E8C}
+#content[data-page=counseling] .pagehead{background:linear-gradient(90deg,#F8E6EA,#FFF4F6);border-color:#F2D8DE;border-left-color:#A9576B}
+#content[data-page=counseling]>.panel{background:#FBF2F7;border-color:#EAD2DF}
+#content[data-page=counseling] .table th{background:#F3E0E9;color:#8D526E}
+#content[data-page=counseling] .tabs button:not(.active){background:#F8E6EA;border-color:#EAD2DF;color:#9B5C7B}
+#content[data-page=history] .pagehead{background:linear-gradient(90deg,#D9EEEB,#EFF9F8);border-color:#CBE5E1;border-left-color:#3E817B}
+#content[data-page=history]>.panel{background:#EFF9F8;border-color:#CBE5E1}
+#content[data-page=history]>.stack>.panel:nth-child(4n+1){background:#F7F2FB;border-color:#E2D4EE}
+#content[data-page=history]>.stack>.panel:nth-child(4n+2){background:#F0F7FB;border-color:#CEE1EC}
+#content[data-page=history]>.stack>.panel:nth-child(4n+3){background:#F1F8F2;border-color:#CFE4D4}
+#content[data-page=history]>.stack>.panel:nth-child(4n+4){background:#FFF7F0;border-color:#F0DDCC}
+.entry{background:#FFFFFF90;border-left-color:#A78AB8}
+#content[data-page=backup] .pagehead{background:linear-gradient(90deg,#F7EADF,#FFF7F0);border-color:#F0DDCC;border-left-color:#B36B3F}
+#content[data-page=backup] .grid.two>.panel:nth-child(6n+1){background:#F7F2FB;border-color:#E2D4EE}
+#content[data-page=backup] .grid.two>.panel:nth-child(6n+2){background:#FFF4F6;border-color:#F2D8DE}
+#content[data-page=backup] .grid.two>.panel:nth-child(6n+3){background:#F0F7FB;border-color:#CEE1EC}
+#content[data-page=backup] .grid.two>.panel:nth-child(6n+4){background:#F1F8F2;border-color:#CFE4D4}
+#content[data-page=backup] .grid.two>.panel:nth-child(6n+5){background:#FFFBEF;border-color:#EDE3BF}
+#content[data-page=backup] .grid.two>.panel:nth-child(6n+6){background:#FFF7F0;border-color:#F0DDCC}
+.section-card,#content[data-page=projects] .project-card{background:var(--section-bg,#FFFDFE);border:1px solid var(--section-border,#DDD3E6);border-left:6px solid var(--section-accent,#8A67A3);border-radius:12px;padding:15px;box-shadow:0 4px 12px rgba(60,64,67,.05)}
+.section-card:hover,#content[data-page=projects] .project-card:hover{box-shadow:0 9px 22px rgba(60,64,67,.10)}
+.section-card h3,#content[data-page=projects] .project-card h3{color:var(--section-accent,#4B3C5C)}
+.section-card .tag,#content[data-page=projects] .project-card .tag{background:var(--section-chip,#F0EEEA);color:var(--section-accent,#596B73)}
+.section-card .section-words{color:#4B3C5C}
+.chip[data-chapter]{border-color:var(--section-border,#DDD3E6);background:var(--section-bg,#FFFDFF);color:var(--section-accent,#6E5A86)}
+.chip[data-chapter]:has(input:checked){background:var(--section-chip,#EDE7F2);border-color:var(--section-accent,#8A67A3);font-weight:700}
+/* 十个原论文板块：按名称匹配，保留每个章节原始背景、边框、强调、标签四种颜色。 */
+[data-chapter="摘要"],#content[data-page=projects] .project-card:nth-child(10n+1){--section-bg:#FFF4F6;--section-border:#F2D8DE;--section-accent:#A9576B;--section-chip:#F8E6EA}
+[data-chapter="引言"],#content[data-page=projects] .project-card:nth-child(10n+2){--section-bg:#FFF7F0;--section-border:#F0DDCC;--section-accent:#B36B3F;--section-chip:#F7EADF}
+[data-chapter="文献综述"],#content[data-page=projects] .project-card:nth-child(10n+3){--section-bg:#FFFBEF;--section-border:#EDE3BF;--section-accent:#9A7C2F;--section-chip:#F5EECF}
+[data-chapter="问题提出"],#content[data-page=projects] .project-card:nth-child(10n+4){--section-bg:#F7F9ED;--section-border:#DDE5BF;--section-accent:#76883B;--section-chip:#EAF0D2}
+[data-chapter="研究一"],#content[data-page=projects] .project-card:nth-child(10n+5){--section-bg:#F1F8F2;--section-border:#CFE4D4;--section-accent:#4E8863;--section-chip:#DBEEE0}
+[data-chapter="研究二"],#content[data-page=projects] .project-card:nth-child(10n+6){--section-bg:#EFF9F8;--section-border:#CBE5E1;--section-accent:#3E817B;--section-chip:#D9EEEB}
+[data-chapter="研究三"],#content[data-page=projects] .project-card:nth-child(10n+7){--section-bg:#F0F7FB;--section-border:#CEE1EC;--section-accent:#4D7FA0;--section-chip:#DBEAF3}
+[data-chapter="研究四"],#content[data-page=projects] .project-card:nth-child(10n+8){--section-bg:#F2F4FB;--section-border:#D4D9ED;--section-accent:#626FA3;--section-chip:#E1E5F3}
+[data-chapter="总讨论"],#content[data-page=projects] .project-card:nth-child(10n+9){--section-bg:#F7F2FB;--section-border:#E2D4EE;--section-accent:#7C5E99;--section-chip:#EDE2F5}
+[data-chapter="结论"],#content[data-page=projects] .project-card:nth-child(10n+10){--section-bg:#FBF2F7;--section-border:#EAD2DF;--section-accent:#9B5C7B;--section-chip:#F3E0E9}
+#content[data-page=dissertation] .grid.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:750px){
+  #content[data-page=dissertation] .grid.three{grid-template-columns:1fr}
+  .pagehead{padding:12px 14px}
+  .topbar h3{font-size:17px}
+}
+/* 原登录界面：原版极光、星空、玻璃卡片和渐变标题。 */
+.login-screen{
+  position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(circle at 18% 22%,rgba(194,124,255,.28),transparent 30%),radial-gradient(circle at 82% 28%,rgba(87,171,255,.22),transparent 28%),radial-gradient(circle at 50% 82%,rgba(255,112,177,.18),transparent 32%),linear-gradient(135deg,#170C24 0%,#2A153A 35%,#432354 72%,#1C1028 100%);
+  overflow:hidden
+}
+.aurora{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(70px);opacity:.22;animation:floatGlow 10s ease-in-out infinite alternate}
+.aurora.a1{background:#B46DFF;left:-140px;top:-140px}
+.aurora.a2{background:#4CB8FF;right:-180px;top:60px;animation-delay:-4s}
+.aurora.a3{background:#FF6FAE;left:35%;bottom:-240px;animation-delay:-7s}
+@keyframes floatGlow{from{transform:translate3d(-16px,-12px,0) scale(.96)}to{transform:translate3d(22px,18px,0) scale(1.08)}}
+.starfield{position:absolute;inset:0;opacity:.45;background-image:radial-gradient(circle,rgba(255,255,255,.8) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(220,195,255,.65) 0 1px,transparent 1.5px);background-size:54px 54px,86px 86px;background-position:0 0,22px 28px;animation:starsMove 24s linear infinite}
+@keyframes starsMove{to{background-position:54px 54px,108px 114px}}
+.victory-card{position:relative;width:min(470px,100%);padding:34px 30px 30px;border-radius:28px;color:white;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 80px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.victory-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);font-size:12px;letter-spacing:.08em;color:#EBDDFF}
+.victory-title{margin:18px 0 4px;font-size:36px;font-weight:900;letter-spacing:.04em;background:linear-gradient(90deg,#FFFFFF,#E5CCFF 44%,#BBDFFF 78%,#FFFFFF);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 34px rgba(191,135,255,.12)}
+.victory-sub{color:rgba(255,255,255,.72);font-size:14px;line-height:1.8;margin-bottom:24px}
+.login-label{display:block;color:#E9DBF2;font-size:12px;font-weight:700;margin-bottom:7px}
+.password-wrap{position:relative}
+.password-wrap input{width:100%;padding:14px 46px 14px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(15,8,24,.36);color:white;font-size:15px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.password-wrap input:focus{border-color:rgba(214,174,255,.72);box-shadow:0 0 0 4px rgba(174,112,235,.15)}
+.password-wrap input::placeholder{color:rgba(255,255,255,.36)}
+.eye-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#E7D6F1;cursor:pointer;font-size:16px}
+.login-btn{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;cursor:pointer;font-weight:900;font-size:15px;letter-spacing:.05em;color:#25142F;background:linear-gradient(90deg,#F3C6FF,#C9B0FF,#A9D9FF);box-shadow:0 10px 30px rgba(162,112,220,.28);transition:.2s ease}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(162,112,220,.36)}
+.login-error{min-height:20px;margin-top:10px;color:#FFC4D6;font-size:12px;font-weight:700}
+.login-quote{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.62);font-size:12px;text-align:center;letter-spacing:.08em}
+@media(max-width:620px){.victory-card{padding:28px 20px 24px;border-radius:22px}.victory-title{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.aurora,.starfield{animation:none}}
+
 </style>
 </head>
 <body>
-<div id="login" class="login">
-  <div class="login-card">
-    <div class="mark">许</div><h1>小许个人工作站</h1>
-    <p>Xu's Personal Workspace · 路远，终达</p>
-    <form id="loginForm"><label for="loginPassword" class="small muted">访问密码（沿用旧版）</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入原密码" required><button class="btn primary">进入工作站</button><div id="loginError" class="small" style="color:#a84d62" role="alert"></div></form>
-    <p class="small" style="margin-top:18px">科研 · 咨询 · 记录 · 成长</p>
+<div id="login" class="login-screen">
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="aurora a1" aria-hidden="true"></div>
+  <div class="aurora a2" aria-hidden="true"></div>
+  <div class="aurora a3" aria-hidden="true"></div>
+  <div class="victory-card">
+    <div class="victory-badge">✦ XU · PERSONAL WORKSPACE</div>
+    <div class="victory-title">小许个人工作站</div>
+    <div class="victory-sub">Xu’s Personal Workspace · 路远，终达<br>今天推进一点，未来就离完成更近一点。</div>
+    <form id="loginForm">
+      <label class="login-label" for="loginPassword">进入工作站</label>
+      <div class="password-wrap">
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入访问密码" autofocus required>
+        <button type="button" id="toggleLoginPassword" class="eye-btn" aria-label="显示密码" aria-pressed="false">◉</button>
+      </div>
+      <button class="login-btn" type="submit">进入工作站</button>
+      <div id="loginError" class="login-error" role="alert"></div>
+    </form>
+    <div class="login-quote">路远，终达 · 写下去，就会抵达</div>
   </div>
 </div>
 <div id="app" class="shell" hidden>
@@ -109,7 +286,7 @@ const navPages={overview:"工作总览",daily:"每日计划与复盘",projects:"
 function navGroup(id,list){$(id).innerHTML=list.map(x=>`<button type="button" data-nav="${x}"><svg viewBox="0 0 24 24"><path d="${icons[x]}" stroke-linecap="round" stroke-linejoin="round"/></svg>${navPages[x]}</button>`).join("")}
 navGroup("navMain",["overview","daily"]);navGroup("navResearch",["projects","dissertation","literature","papers"]);navGroup("navProfessional",["counseling"]);navGroup("navOther",["history","backup"]);
 function navigate(p){if(!navPages[p])return;page=p;$("currentTitle").textContent=navPages[p];document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===p));$("sidebar").classList.remove("open");window.scrollTo({top:0});render()}
-function render(){const views={overview:renderOverview,daily:renderDaily,projects:renderProjects,dissertation:renderDissertation,literature:renderLiterature,papers:renderPapers,counseling:renderCounseling,history:renderHistory,backup:renderBackup};$("content").innerHTML=views[page]();if(page==="daily")updateNetPreview()}
+function render(){const views={overview:renderOverview,daily:renderDaily,projects:renderProjects,dissertation:renderDissertation,literature:renderLiterature,papers:renderPapers,counseling:renderCounseling,history:renderHistory,backup:renderBackup};$("content").dataset.page=page;$("content").innerHTML=views[page]();if(page==="daily")updateNetPreview()}
 function head(title,desc,actions=""){return `<div class="pagehead"><div><h1>${title}</h1>${desc?`<p>${desc}</p>`:""}</div><div class="row">${actions}</div></div>`}
 const btn=(label,action,klass="",id="")=>`<button type="button" class="btn ${klass}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
 const go=(label,p,c="")=>`<button type="button" class="btn ${c}" data-nav="${p}">${label}</button>`;
@@ -138,7 +315,7 @@ function renderDaily(){
  return head("每日计划与复盘","同一天可安排多个科研项目及心理咨询任务。",`<input id="dailyDate" type="date" aria-label="日期" value="${esc(dailyDate)}" style="width:160px">${btn("今天","today","")}`)+
  (prev?.tomorrow?`<div class="notice" style="margin-bottom:15px">昨天留下的推进计划：${esc(prev.tomorrow)}</div>`:"")+
  `<div class="grid two"><div class="panel"><div class="panelhead"><h2>今日计划</h2>${btn("＋ 添加任务","new-task","primary small")}</div>${taskRows(p)}<div class="divider"></div><div class="row between"><span class="muted">完成进度</span><strong>${array(p.taskItems).filter(x=>x.done).length} / ${array(p.taskItems).length}</strong></div><div class="progress" style="margin-top:8px"><i style="width:${array(p.taskItems).length?array(p.taskItems).filter(x=>x.done).length/array(p.taskItems).length*100:0}%"></i></div></div><div class="panel"><div class="panelhead"><h2>今日复盘</h2><span class="small muted" id="dailySaveStatus">修改后自动保存</span></div><div class="stack"><label class="field"><span>完成状态</span><select id="planStatus">${opt(["未开始","进行中","部分完成","已完成"],p.status||"未开始")}</select></label><label class="field"><span>今日随记</span><textarea id="planNote" placeholder="今天的成果、想法、遇到的问题……">${esc(p.note||"")}</textarea></label><label class="field"><span>明日推进</span><textarea id="planTomorrow" placeholder="下一步最重要的工作">${esc(p.tomorrow||"")}</textarea></label></div></div></div>
- <div class="panel" style="margin-top:16px"><details ${secs.length||number(p.startWords)!==null||number(p.endWords)!==null?"open":""}><summary>博士论文推进（保留原版字数记录）</summary><div class="stack"><div><div class="small muted" style="margin-bottom:7px">今日推进板块 · 可多选</div><div class="checkchips">${state.sections.map(c=>`<label class="chip"><input type="checkbox" data-section-pick value="${esc(c.name)}" ${secs.includes(c.name)?"checked":""}>${esc(c.name)}</label>`).join("")}</div></div><div class="formgrid"><label class="field"><span>起始字数</span><input id="startWords" type="number" min="0" step="1" value="${esc(p.startWords??"")}"></label><label class="field"><span>日终字数</span><input id="endWords" type="number" min="0" step="1" value="${esc(p.endWords??"")}"></label></div><div class="netbox"><span>当日总净增字数</span><strong id="todayNet">${net===null?"—":signed(net)} 字</strong></div><p class="small muted">净增只计算一次，按所选章节平均分配，余数计入最后一个章节；沿用原版计算规则。</p></div></details><div class="row between" style="margin-top:14px">${btn("删除该日记录","delete-day","danger small")}${btn("保存今日记录","save-day","primary")}</div></div>`
+ <div class="panel" style="margin-top:16px"><details ${secs.length||number(p.startWords)!==null||number(p.endWords)!==null?"open":""}><summary>博士论文推进（保留原版字数记录）</summary><div class="stack"><div><div class="small muted" style="margin-bottom:7px">今日推进板块 · 可多选</div><div class="checkchips">${state.sections.map(c=>`<label class="chip" data-chapter="${esc(c.name)}"><input type="checkbox" data-section-pick value="${esc(c.name)}" ${secs.includes(c.name)?"checked":""}>${esc(c.name)}</label>`).join("")}</div></div><div class="formgrid"><label class="field"><span>起始字数</span><input id="startWords" type="number" min="0" step="1" value="${esc(p.startWords??"")}"></label><label class="field"><span>日终字数</span><input id="endWords" type="number" min="0" step="1" value="${esc(p.endWords??"")}"></label></div><div class="netbox"><span>当日总净增字数</span><strong id="todayNet">${net===null?"—":signed(net)} 字</strong></div><p class="small muted">净增只计算一次，按所选章节平均分配，余数计入最后一个章节；沿用原版计算规则。</p></div></details><div class="row between" style="margin-top:14px">${btn("删除该日记录","delete-day","danger small")}${btn("保存今日记录","save-day","primary")}</div></div>`
 }
 function updateNetPreview(){const e=$("todayNet");if(e){const a=number($("startWords").value),b=number($("endWords").value);e.textContent=a===null||b===null?"—":signed(b-a)+" 字"}}
 function saveDailyFields(quiet=true){if(page!=="daily"||!$("planStatus"))return;const fields={status:$("planStatus").value,note:$("planNote").value,tomorrow:$("planTomorrow").value,startWords:number($("startWords").value),endWords:number($("endWords").value),sections:[...document.querySelectorAll("[data-section-pick]:checked")].map(x=>x.value)};if(!planAt(dailyDate)&&!fields.note&&!fields.tomorrow&&fields.startWords===null&&fields.endWords===null&&!fields.sections.length&&fields.status==="未开始")return;const p=ensurePlan(dailyDate);Object.assign(p,fields);p.section=p.sections[0]||"";recomputeSections();if(persist(quiet)&&$("dailySaveStatus"))$("dailySaveStatus").textContent="已自动保存";updateNetPreview()}
@@ -150,7 +327,7 @@ function renderProjects(){
 function renderDissertation(){
  const t=today(),net=planNet(planAt(t)),week=state.plans.filter(p=>p.date>=dayShift(t,-6)&&p.date<=t).reduce((a,p)=>a+(planNet(p)||0),0);
  return head("博士论文","原有章节、字数、状态及历史记录全部保留。",go("记录今日推进","daily","primary")+btn("查看历史","project-history","",DISS))+
- `<div class="grid four">${metric("全文当前字数",fmt(latestWords()),"最近一次日终字数","tint-purple")}${metric("今日净增",net===null?"—":signed(net),"字","tint-green")}${metric("近 7 天净增",signed(week),"字","tint-blue")}${metric("完成章节",state.sections.filter(c=>c.status==="已完成").length+"/"+state.sections.length,"按原章节状态","tint-rose")}</div><div class="sectionhead"><h2>论文板块</h2><span class="small muted">点击编辑可校准字数或状态</span></div><div class="grid three">${state.sections.map(c=>`<div class="panel project-card"><div class="row between"><h3>${esc(c.name)}</h3>${badge(c.status,c.status==="已完成"?"green":"")}</div><div class="row between"><div><div class="small muted">当前字数</div><strong style="font-size:24px;color:var(--dark)">${fmt(c.words)}</strong></div>${btn("编辑","edit-section","small",c.name)}</div>${c.detail?`<p class="small muted">${esc(c.detail)}</p>`:""}</div>`).join("")}</div>`
+ `<div class="grid four">${metric("全文当前字数",fmt(latestWords()),"最近一次日终字数","tint-purple")}${metric("今日净增",net===null?"—":signed(net),"字","tint-green")}${metric("近 7 天净增",signed(week),"字","tint-blue")}${metric("完成章节",state.sections.filter(c=>c.status==="已完成").length+"/"+state.sections.length,"按原章节状态","tint-rose")}</div><div class="sectionhead"><h2>论文板块</h2><span class="small muted">点击编辑可校准字数或状态</span></div><div class="grid three">${state.sections.map(c=>`<div class="panel project-card section-card" data-chapter="${esc(c.name)}"><div class="row between"><h3>${esc(c.name)}</h3>${badge(c.status,c.status==="已完成"?"green":"")}</div><div class="row between"><div><div class="small muted">当前字数</div><strong class="section-words" style="font-size:24px">${fmt(c.words)}</strong></div>${btn("编辑","edit-section","small",c.name)}</div>${c.detail?`<p class="small muted">${esc(c.detail)}</p>`:""}</div>`).join("")}</div>`
 }
 function table(heads,rows){return rows.length?`<div class="tablewrap"><table class="table"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`:empty("暂无记录")}
 function renderPapers(){const q=paperQuery.toLowerCase(),rows=state.workspace.papers.filter(x=>[x.title,x.journal,x.stage,getProject(x.projectId)].join(" ").toLowerCase().includes(q));return head("论文与成果","记录从构思、投稿、返修到发表的完整过程。",btn("＋ 新增论文","new-paper","primary"))+`<div class="panel"><div class="filter" style="margin-bottom:15px"><input id="paperQuery" placeholder="搜索标题、期刊、状态…" value="${esc(paperQuery)}"><span class="muted small">共 ${rows.length} 篇</span></div>${table(["论文 / 成果","所属项目","期刊","阶段","截止日期","操作"],rows.map(x=>`<tr><td><strong>${esc(x.title)}</strong>${x.doi?`<div class="small muted">${esc(x.doi)}</div>`:""}</td><td>${esc(getProject(x.projectId))}</td><td>${esc(x.journal||"—")}</td><td>${badge(x.stage,x.stage==="已发表"?"green":"")}</td><td>${esc(x.deadline||"—")}</td><td><div class="actions">${btn("编辑","edit-paper","small",x.id)}${btn("删除","delete-paper","small danger",x.id)}</div></td></tr>`))}</div>`}
@@ -271,9 +448,10 @@ document.addEventListener("input",e=>{const el=e.target;if(page==="daily"&&["pla
 document.addEventListener("submit",async e=>{if(e.target.id==="vaultForm"){e.preventDefault();if(vaultBusy)return;const form=new FormData(e.target),pw=String(form.get("password")||"");const submit=e.target.querySelector("button");submit.disabled=true;try{const existing=state.workspace.counselVault;if(existing){vaultSalt=from64(existing.salt);vaultKey=await derive(pw,vaultSalt);const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:from64(existing.iv)},vaultKey,from64(existing.cipher));const contents=JSON.parse(decoder.decode(bytes));vault={cases:array(contents.cases),sessions:array(contents.sessions),growth:array(contents.growth)};}else{if(pw.length<8||pw!==form.get("confirm"))throw Error("请确认密码一致，且至少 8 位");vaultSalt=crypto.getRandomValues(new Uint8Array(16));vaultKey=await derive(pw,vaultSalt);vault={cases:[],sessions:[],growth:[]};if(!await saveVault())throw Error("无法保存加密记录")}render()}catch(err){vault=null;vaultKey=null;vaultSalt=null;toast(state.workspace.counselVault?"密码不正确或无法解密。":err.message);submit.disabled=false}}});
 $("editorForm").addEventListener("submit",async e=>{e.preventDefault();const callback=editorCallback;if(!callback)return;const submit=$("editorForm").querySelector('button[type="submit"]');submit.disabled=true;try{const values=Object.fromEntries(new FormData(e.target));await callback(values);$("editor").close()}catch(err){toast(err.message||"未能保存")}finally{submit.disabled=false}});$("closeEditor").onclick=$("cancelEditor").onclick=()=>$("editor").close();$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
 function showApp(){$("login").hidden=true;$("app").hidden=false;$("dateLabel").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"short"});navigate("overview")}
-function lockApp(){if(vaultBusy){toast("咨询数据正在保存，请稍候");return}flushDaily();if($("editor").open)$("editor").close();vault=null;vaultKey=null;vaultSalt=null;$("app").hidden=true;$("login").hidden=false;$("loginPassword").value="";try{sessionStorage.removeItem(UNLOCK_KEY)}catch{}$("loginPassword").focus()}
+function lockApp(){if(vaultBusy){toast("咨询数据正在保存，请稍候");return}flushDaily();if($("editor").open)$("editor").close();vault=null;vaultKey=null;vaultSalt=null;$("app").hidden=true;$("login").hidden=false;$("loginPassword").value="";$("loginPassword").type="password";$("toggleLoginPassword").setAttribute("aria-pressed","false");$("toggleLoginPassword").setAttribute("aria-label","显示密码");try{sessionStorage.removeItem(UNLOCK_KEY)}catch{}$("loginPassword").focus()}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();try{const bytes=await crypto.subtle.digest("SHA-256",encoder.encode($("loginPassword").value)),hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");if(hash!==OLD_PASSWORD_HASH){$("loginError").textContent="密码不正确，请重试。";return}try{sessionStorage.setItem(UNLOCK_KEY,"1")}catch{}$("loginError").textContent="";$("loginPassword").value="";showApp()}catch{$("loginError").textContent="当前浏览器无法进行密码验证，请在现代浏览器中以安全地址打开。"}});
 $("lockBtn").onclick=lockApp;
+$("toggleLoginPassword").onclick=()=>{const input=$("loginPassword"),isShown=input.type==="password";input.type=isShown?"text":"password";$("toggleLoginPassword").setAttribute("aria-pressed",String(isShown));$("toggleLoginPassword").setAttribute("aria-label",isShown?"隐藏密码":"显示密码");};
 window.addEventListener("pagehide",flushDaily);
 try{if(sessionStorage.getItem(UNLOCK_KEY)==="1")showApp()}catch{}
 </script>
