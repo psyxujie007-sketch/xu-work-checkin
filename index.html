@@ -176,6 +176,43 @@ h1{font-size:28px;letter-spacing:.5px}
 @media(max-width:620px){.victory-card{padding:28px 20px 24px;border-radius:22px}.victory-title{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.aurora,.starfield{animation:none}}
 
+
+/* 新专栏继续使用原版彩色主题。 */
+.nav button[data-nav=submissions]{background:#E9F1FA}
+.nav button[data-nav=reviews]{background:#E8F1EC}
+.nav button[data-nav=awards]{background:#F5E5EC}
+#content[data-page=submissions] .pagehead{background:linear-gradient(90deg,#DBEAF3,#F0F7FB);border-color:#CEE1EC;border-left-color:#4D7FA0}
+#content[data-page=submissions]>.panel{background:#F0F7FB;border-color:#CEE1EC}
+#content[data-page=submissions] .table th{background:#DBEAF3;color:#456E8C}
+#content[data-page=reviews] .pagehead{background:linear-gradient(90deg,#D9EEEB,#EFF9F8);border-color:#CBE5E1;border-left-color:#3E817B}
+#content[data-page=reviews]>.panel{background:#EFF9F8;border-color:#CBE5E1}
+#content[data-page=reviews] .table th{background:#D9EEEB;color:#3E817B}
+#content[data-page=awards] .pagehead{background:linear-gradient(90deg,#F8E6EA,#FFF4F6);border-color:#F2D8DE;border-left-color:#A9576B}
+#content[data-page=awards]>.panel{background:#FBF2F7;border-color:#EAD2DF}
+#content[data-page=papers] .pagehead{background:linear-gradient(90deg,#EDE2F5,#F7F2FB);border-color:#E2D4EE;border-left-color:#7C5E99}
+#content[data-page=papers]>.panel{background:#F7F2FB;border-color:#E2D4EE}
+#content[data-page=papers] .table th{background:#EDE2F5;color:#7C5E99}
+.grid.three>.metric:nth-child(1){background:#F1E6F7;border-color:#DFCBEA}
+.grid.three>.metric:nth-child(2){background:#FBE8EF;border-color:#F0CEDB}
+.grid.three>.metric:nth-child(3){background:#E9F1FA;border-color:#CFDFF1}
+.achievement-tabs button{font-weight:700}
+.achievement-tabs button:not(.active):nth-child(1){background:#EDE2F5;border-color:#E2D4EE;color:#7C5E99}
+.achievement-tabs button:not(.active):nth-child(2){background:#F5EECF;border-color:#EDE3BF;color:#9A7C2F}
+.achievement-tabs button:not(.active):nth-child(3){background:#D9EEEB;border-color:#CBE5E1;color:#3E817B}
+.citation-card{background:#FFFDFF;border:1px solid #E2D4EE;border-left:5px solid #8A67A3;border-radius:11px;padding:16px}
+.apa-citation{font:16px/1.7 "Times New Roman","Noto Sans SC","Microsoft YaHei",serif;overflow-wrap:anywhere;padding-left:1.6em;text-indent:-1.6em;color:#3D3546}
+.apa-citation a{color:#64507D;overflow-wrap:anywhere}
+.citation-meta{margin-top:10px;padding-top:9px;border-top:1px solid #EDE7F2}
+.incomplete{color:#A36D48}
+.publication-import,.apa-preview-box{padding:13px 15px;border:1px solid #D9C9E4;border-radius:10px;background:#F7F2FB;margin-bottom:15px}
+.publication-import h3,.apa-preview-box h3{color:#5B426D;margin-bottom:4px}
+.apa-preview-box{margin-top:17px;margin-bottom:0;background:#F0F7FB;border-color:#CEE1EC}
+.apa-preview-box .apa-citation{background:#FFFDFF;border-radius:8px;padding:10px 12px 10px 2.1em;margin:8px 0}
+.award-card{display:grid;gap:11px;border:1px solid #F2D8DE;border-left:5px solid #A9576B;background:#FFF4F6;border-radius:12px;padding:15px}
+.award-card:nth-child(even){background:#FFF7F0;border-color:#F0DDCC;border-left-color:#B36B3F}
+.award-card h3{color:#A9576B}
+.award-card:nth-child(even) h3{color:#B36B3F}
+
 </style>
 </head>
 <body>
@@ -245,7 +282,7 @@ const iso=d=>{const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);retu
 const today=()=>iso(new Date());
 const dayShift=(date,n)=>{const d=new Date(date+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)};
 const stamp=()=>new Date().toISOString();
-const blankWorkspace=()=>({projects:[{id:DISS,name:"博士学位论文",status:"进行中",description:"",next:"",deadline:"",createdAt:stamp()}],papers:[],literature:[],activities:[...TYPES],imports:[],counselVault:null});
+const blankWorkspace=()=>({projects:[{id:DISS,name:"博士学位论文",status:"进行中",description:"",next:"",deadline:"",createdAt:stamp()}],papers:[],literature:[],books:[],software:[],reviews:[],awards:[],activities:[...TYPES],imports:[],counselVault:null});
 const blankState=()=>({sections:DEFAULT_SECTIONS.map(name=>({name,words:0,baseWords:0,status:"未开始",detail:"",next:""})),daily:[],milestones:[],plans:[],journey:[],workspace:blankWorkspace(),sectionAccountingVersion:3,workspaceVersion:2});
 function planSections(p){const s=array(p?.sections).length?array(p.sections):p?.section?[p.section]:[];return [...new Set(s.filter(Boolean))]}
 function planNet(p){const s=number(p?.startWords),e=number(p?.endWords);return s===null||e===null?null:e-s}
@@ -259,7 +296,7 @@ function normalize(raw){
  s.plans.forEach(p=>{if(!p||typeof p!=="object")return;p.sections=planSections(p);p.taskItems=taskItems(p).map((t,i)=>({...t,id:t.id??"legacy_"+(p.id||p.date)+"_"+i,text:String(t.text??""),done:!!t.done,projectId:t.projectId??DISS,type:t.type??"其他工作"}));if(p.tasks===undefined)p.tasks=p.taskItems.map(t=>t.text).join("\n");if(p.status===undefined)p.status="未开始";});
  s.sections.forEach(c=>{if((s.sectionAccountingVersion!==2&&s.sectionAccountingVersion!==3)||c.baseWords===null||c.baseWords===undefined)c.baseWords=(number(c.words)??0)-historicalNet(s,c.name);if(c.words===undefined)c.words=Math.max(0,(number(c.baseWords)??0)+historicalNet(s,c.name));});
  s.sectionAccountingVersion=3;
- const w=s.workspace=obj(s.workspace);w.projects=array(w.projects);if(!w.projects.some(x=>x.id===DISS))w.projects.unshift(blankWorkspace().projects[0]);w.papers=array(w.papers);w.literature=array(w.literature);w.activities=[...new Set([...TYPES,...array(w.activities)])];w.imports=array(w.imports);w.counselVault=w.counselVault??null;s.workspaceVersion=2;return s;
+ const w=s.workspace=obj(s.workspace);w.projects=array(w.projects);if(!w.projects.some(x=>x.id===DISS))w.projects.unshift(blankWorkspace().projects[0]);w.papers=array(w.papers);w.literature=array(w.literature);w.books=array(w.books);w.software=array(w.software);w.reviews=array(w.reviews);w.awards=array(w.awards);w.activities=[...new Set([...TYPES,...array(w.activities)])];w.imports=array(w.imports);w.counselVault=w.counselVault??null;s.workspaceVersion=2;return s;
 }
 function readStore(k){try{return localStorage.getItem(k)}catch{return null}}
 function saveRaw(k,raw){localStorage.setItem(k,raw)}
@@ -281,12 +318,12 @@ function recomputeSections(){state.sections.forEach(c=>c.words=Math.max(0,(numbe
 function getProject(id){return id===COUNSEL?"心理咨询":state.workspace.projects.find(x=>x.id===id)?.name||"其他工作"}
 function projectOptions(selected){return [{id:"",name:"未指定项目"},{id:COUNSEL,name:"心理咨询"},...state.workspace.projects.filter(x=>x.status!=="已归档"||x.id===selected)].map(x=>[x.id,x.name])}
 function opt(list,selected){return list.map(v=>{const [value,label]=Array.isArray(v)?v:[v,v];return `<option value="${esc(value)}" ${String(value)===String(selected??"")?"selected":""}>${esc(label)}</option>`}).join("")}
-const icons={overview:"M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z",daily:"M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-6",projects:"M3 7h7l2 3h9v10H3zM3 7V5h8l2 2h8v3",dissertation:"M5 3h14v18H5zM8 7h8M8 11h8M8 15h5",literature:"M4 4h7v16H4zM13 4h7v16h-7zM7 8v8m9-8v8",papers:"M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6",counseling:"M21 11.5a8 8 0 0 1-8 8H8l-5 2 1.5-5A8 8 0 0 1 13 3.5a8 8 0 0 1 8 8zM8 12h.01M12 12h.01M16 12h.01",history:"M4 12a8 8 0 1 0 2.3-5.7L3 9m0-5v5h5m4-2v5l3 2",backup:"M3 5c0-4 18-4 18 0v14c0 4-18 4-18 0zM3 5c0 4 18 4 18 0M3 12c0 4 18 4 18 0"};
-const navPages={overview:"工作总览",daily:"每日计划与复盘",projects:"科研项目",dissertation:"博士论文",literature:"文献阅读",papers:"论文与成果",counseling:"心理咨询",history:"工作历程",backup:"备份与设置"};
+const icons={submissions:"M4 4h16v16H4zM4 9h16m-12 4 3 3 5-5",reviews:"M5 3h14v18H5zM8 8h8m-8 4h5m-5 5 2 2 5-5",awards:"M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM8 12l-2 8 6-3 6 3-2-8",overview:"M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z",daily:"M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-6",projects:"M3 7h7l2 3h9v10H3zM3 7V5h8l2 2h8v3",dissertation:"M5 3h14v18H5zM8 7h8M8 11h8M8 15h5",literature:"M4 4h7v16H4zM13 4h7v16h-7zM7 8v8m9-8v8",papers:"M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6",counseling:"M21 11.5a8 8 0 0 1-8 8H8l-5 2 1.5-5A8 8 0 0 1 13 3.5a8 8 0 0 1 8 8zM8 12h.01M12 12h.01M16 12h.01",history:"M4 12a8 8 0 1 0 2.3-5.7L3 9m0-5v5h5m4-2v5l3 2",backup:"M3 5c0-4 18-4 18 0v14c0 4-18 4-18 0zM3 5c0 4 18 4 18 0M3 12c0 4 18 4 18 0"};
+const navPages={overview:"工作总览",daily:"每日计划与复盘",projects:"科研项目",dissertation:"博士论文",papers:"科研成果",submissions:"论文投稿",reviews:"期刊审稿",counseling:"心理咨询",awards:"个人奖励",history:"工作历程",backup:"备份与设置"};
 function navGroup(id,list){$(id).innerHTML=list.map(x=>`<button type="button" data-nav="${x}"><svg viewBox="0 0 24 24"><path d="${icons[x]}" stroke-linecap="round" stroke-linejoin="round"/></svg>${navPages[x]}</button>`).join("")}
-navGroup("navMain",["overview","daily"]);navGroup("navResearch",["projects","dissertation","literature","papers"]);navGroup("navProfessional",["counseling"]);navGroup("navOther",["history","backup"]);
-function navigate(p){if(!navPages[p])return;page=p;$("currentTitle").textContent=navPages[p];document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===p));$("sidebar").classList.remove("open");window.scrollTo({top:0});render()}
-function render(){const views={overview:renderOverview,daily:renderDaily,projects:renderProjects,dissertation:renderDissertation,literature:renderLiterature,papers:renderPapers,counseling:renderCounseling,history:renderHistory,backup:renderBackup};$("content").dataset.page=page;$("content").innerHTML=views[page]();if(page==="daily")updateNetPreview()}
+navGroup("navMain",["overview","daily"]);navGroup("navResearch",["projects","dissertation","papers","submissions","reviews"]);navGroup("navProfessional",["counseling","awards"]);navGroup("navOther",["history","backup"]);
+function navigate(p){if(!navPages[p])return;if(page!==p&&["papers","submissions"].includes(p))paperQuery="";page=p;$("currentTitle").textContent=navPages[p];document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===p));$("sidebar").classList.remove("open");window.scrollTo({top:0});render()}
+function render(){const views={overview:renderOverview,daily:renderDaily,projects:renderProjects,dissertation:renderDissertation,papers:renderPapers,submissions:renderSubmissions,reviews:renderReviews,counseling:renderCounseling,awards:renderAwards,history:renderHistory,backup:renderBackup};$("content").dataset.page=page;$("content").innerHTML=views[page]();if(page==="daily")updateNetPreview()}
 function head(title,desc,actions=""){return `<div class="pagehead"><div><h1>${title}</h1>${desc?`<p>${desc}</p>`:""}</div><div class="row">${actions}</div></div>`}
 const btn=(label,action,klass="",id="")=>`<button type="button" class="btn ${klass}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
 const go=(label,p,c="")=>`<button type="button" class="btn ${c}" data-nav="${p}">${label}</button>`;
@@ -302,10 +339,10 @@ function renderOverview(){
  const t=today(),p=planAt(t),tasks=array(p?.taskItems),week=state.plans.filter(x=>x.date>=dayShift(t,-6)&&x.date<=t),completed=week.reduce((a,b)=>a+array(b.taskItems).filter(x=>x.done).length,0);
  const active=state.workspace.projects.filter(x=>!["已完成","已归档"].includes(x.status));
  const review=state.workspace.papers.filter(x=>["已投稿","审稿中","待返修","返修已提交"].includes(x.stage)).length;
- const deadlines=[...active.filter(x=>x.deadline).map(x=>({date:x.deadline,name:x.name,type:"项目"})),...state.workspace.papers.filter(x=>x.deadline&&!["已发表","退稿"].includes(x.stage)).map(x=>({date:x.deadline,name:x.title,type:"论文"}))].sort((a,b)=>a.date.localeCompare(b.date)).slice(0,7);
+ const deadlines=[...active.filter(x=>x.deadline).map(x=>({date:x.deadline,name:x.name,type:"项目"})),...state.workspace.papers.filter(x=>x.deadline&&!["已发表","退稿"].includes(x.stage)).map(x=>({date:x.deadline,name:x.title,type:"论文投稿"})),...state.workspace.reviews.filter(x=>x.deadline&&["待回复","待审稿","审稿中"].includes(x.status)).map(x=>({date:x.deadline,name:x.journal+(x.manuscriptId?" · "+x.manuscriptId:""),type:"期刊审稿"}))].sort((a,b)=>a.date.localeCompare(b.date)).slice(0,7);
  const days=Array.from({length:7},(_,i)=>dayShift(t,i-6));const counts=days.map(d=>array(planAt(d)?.taskItems).filter(x=>x.done).length),max=Math.max(1,...counts);
  return head("工作总览","把科研与心理咨询的日常推进汇集在同一个工作台。")+ (loadError?`<div class="notice warn" style="margin-bottom:16px">${esc(loadError)} ${go("前往备份","backup","small")}</div>`:loadNote?`<div class="notice" style="margin-bottom:16px">${esc(loadNote)} ${go("备份与恢复","backup","small")}</div>`:"")+
- `<div class="grid four">${metric("在研项目",active.length,"包括博士论文","tint-purple")}${metric("今日任务",tasks.filter(x=>x.done).length+"/"+tasks.length,"已完成 / 总任务","tint-green")}${metric("近 7 天完成",completed,"项任务","tint-blue")}${metric("投稿 / 审稿中",review,"篇论文","tint-rose")}</div>
+ `<div class="grid four">${metric("在研项目",active.length,"包括博士论文","tint-purple")}${metric("今日任务",tasks.filter(x=>x.done).length+"/"+tasks.length,"已完成 / 总任务","tint-green")}${metric("近 7 天完成",completed,"项任务","tint-blue")}${metric("本人投稿 / 审理中",review,"篇论文","tint-rose")}</div>
  <div class="grid two" style="margin-top:16px"><div class="panel"><div class="panelhead"><h2>今日任务</h2>${go("查看计划","daily","small")}</div>${taskRows(p,false)}${p?.note?`<div class="divider"></div><div class="small muted">今日随记</div><p style="white-space:pre-wrap">${esc(p.note)}</p>`:""}</div><div class="panel"><div class="panelhead"><h2>近 7 天工作完成量</h2><span class="small muted">任务数</span></div><div class="chart">${days.map((d,i)=>`<div class="barcol"><strong class="small">${counts[i]}</strong><div class="bar" style="height:${Math.max(3,counts[i]/max*90)}px"></div><span>${d.slice(5)}</span></div>`).join("")}</div><div class="divider"></div><div class="row between"><span class="muted">博士论文当前字数</span><strong>${fmt(latestWords())} 字</strong></div></div></div>
  <div class="grid two" style="margin-top:16px"><div class="panel"><div class="panelhead"><h2>近期项目</h2>${go("全部项目","projects","small")}</div>${active.slice(0,7).map(x=>`<div class="projectline"><div><strong>${esc(x.name)}</strong><div class="small muted">${esc(x.next||"尚未设置下一步")}</div></div>${badge(x.status)}</div>`).join("")||empty("添加你的第一个科研项目")}</div>
  <div class="panel"><div class="panelhead"><h2>截止日期</h2><span class="small muted">按日期排序</span></div>${deadlines.map(x=>`<div class="projectline"><div><strong>${esc(x.name)}</strong><div class="small muted">${esc(x.type)}</div></div>${badge(x.date,x.date<t?"rose":"neutral")}</div>`).join("")||empty("暂无截止日期")}</div></div>`
@@ -330,7 +367,6 @@ function renderDissertation(){
  `<div class="grid four">${metric("全文当前字数",fmt(latestWords()),"最近一次日终字数","tint-purple")}${metric("今日净增",net===null?"—":signed(net),"字","tint-green")}${metric("近 7 天净增",signed(week),"字","tint-blue")}${metric("完成章节",state.sections.filter(c=>c.status==="已完成").length+"/"+state.sections.length,"按原章节状态","tint-rose")}</div><div class="sectionhead"><h2>论文板块</h2><span class="small muted">点击编辑可校准字数或状态</span></div><div class="grid three">${state.sections.map(c=>`<div class="panel project-card section-card" data-chapter="${esc(c.name)}"><div class="row between"><h3>${esc(c.name)}</h3>${badge(c.status,c.status==="已完成"?"green":"")}</div><div class="row between"><div><div class="small muted">当前字数</div><strong class="section-words" style="font-size:24px">${fmt(c.words)}</strong></div>${btn("编辑","edit-section","small",c.name)}</div>${c.detail?`<p class="small muted">${esc(c.detail)}</p>`:""}</div>`).join("")}</div>`
 }
 function table(heads,rows){return rows.length?`<div class="tablewrap"><table class="table"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`:empty("暂无记录")}
-function renderPapers(){const q=paperQuery.toLowerCase(),rows=state.workspace.papers.filter(x=>[x.title,x.journal,x.stage,getProject(x.projectId)].join(" ").toLowerCase().includes(q));return head("论文与成果","记录从构思、投稿、返修到发表的完整过程。",btn("＋ 新增论文","new-paper","primary"))+`<div class="panel"><div class="filter" style="margin-bottom:15px"><input id="paperQuery" placeholder="搜索标题、期刊、状态…" value="${esc(paperQuery)}"><span class="muted small">共 ${rows.length} 篇</span></div>${table(["论文 / 成果","所属项目","期刊","阶段","截止日期","操作"],rows.map(x=>`<tr><td><strong>${esc(x.title)}</strong>${x.doi?`<div class="small muted">${esc(x.doi)}</div>`:""}</td><td>${esc(getProject(x.projectId))}</td><td>${esc(x.journal||"—")}</td><td>${badge(x.stage,x.stage==="已发表"?"green":"")}</td><td>${esc(x.deadline||"—")}</td><td><div class="actions">${btn("编辑","edit-paper","small",x.id)}${btn("删除","delete-paper","small danger",x.id)}</div></td></tr>`))}</div>`}
 function renderLiterature(){const q=litQuery.toLowerCase(),rows=state.workspace.literature.filter(x=>[x.title,x.author,x.year,x.keywords,getProject(x.projectId),x.status].join(" ").toLowerCase().includes(q));return head("文献阅读","积累研究证据、阅读笔记与对自己研究的启发。",btn("＋ 添加文献","new-literature","primary"))+`<div class="panel"><div class="filter" style="margin-bottom:15px"><input id="litQuery" placeholder="搜索文献、作者、关键词…" value="${esc(litQuery)}"><span class="small muted">共 ${rows.length} 篇</span></div>${table(["文献","所属项目","状态","阅读日期","操作"],rows.map(x=>`<tr><td><strong>${esc(x.title)}</strong><div class="small muted">${esc([x.author,x.year,x.keywords].filter(Boolean).join(" · "))}</div></td><td>${esc(getProject(x.projectId))}</td><td>${badge(x.status,x.status==="已阅读"?"green":"")}</td><td>${esc(x.date||"—")}</td><td><div class="actions">${btn("查看 / 编辑","edit-literature","small",x.id)}${btn("删除","delete-literature","small danger",x.id)}</div></td></tr>`))}</div>`}
 function oldProgress(){return [...state.daily.map(r=>({...r,origin:"旧版每日推进",description:[r.done?"完成："+r.done:"",r.problem?"问题："+r.problem:"",r.next?"下一步："+r.next:""].filter(Boolean).join("；")})),...state.journey.map(r=>({...r,origin:"论文板块更新",description:r.text||"论文板块已更新"})),...state.milestones.map(r=>({...r,date:r.date||r.createdAt?.slice(0,10)||"未注明日期",origin:"旧版里程碑",description:[r.title,r.name,r.text,r.note,r.description].filter(Boolean).join("；")||JSON.stringify(r)}))]}
 function renderHistory(){
@@ -360,7 +396,7 @@ function renderBackup(){
  const n=state.plans.length,progress=state.daily.length+state.journey.length+state.milestones.length;
  return head("备份与设置","数据仅保存在当前浏览器，请定期导出 JSON 备份。")+
  (loadError?`<div class="notice warn" style="margin-bottom:14px">${esc(loadError)}</div>`:"")+
- `<div class="grid two"><div class="panel stack"><h2>完整工作站备份</h2><p class="muted">包含所有历史博士论文记录、科研项目、论文成果、文献、每日记录，以及加密后的咨询数据。</p><div class="row">${btn("导出完整 JSON","export-backup","primary")}${btn("恢复完整备份","import-full")}</div><div class="small muted">恢复会替换当前版本；恢复前会先保留当前数据的回滚副本。</div></div><div class="panel stack"><h2>迁移旧版博士论文</h2><p class="muted">同一浏览器、相同网站地址下可以自动读取原存储；否则请在旧版网页的“备份与恢复”中导出 JSON，再导入这里。</p><div class="row">${btn("导入旧版 JSON","import-legacy","primary")}${btn("导出旧存储原始记录","export-old")}</div><div class="small muted">数据合并不会覆盖同日的新版记录；发生冲突的原备份会保存在导入档案。</div></div><div class="panel stack"><h2>当前记录</h2><div class="row between"><span>每日计划与复盘</span><strong>${n} 天</strong></div><div class="row between"><span>论文历史推进及里程碑</span><strong>${progress} 条</strong></div><div class="row between"><span>博士论文章节</span><strong>${state.sections.length} 个</strong></div><div class="row between"><span>科研项目 / 论文 / 文献</span><strong>${state.workspace.projects.length} / ${state.workspace.papers.length} / ${state.workspace.literature.length}</strong></div><div class="small muted">${state.workspace.migrationSource?"旧版迁移来源：浏览器原始存储":"尚未检测到同地址自动迁移记录或使用手动导入"}</div></div><div class="panel stack"><h2>活动类型</h2><div class="row">${state.workspace.activities.map(x=>badge(x,"neutral")).join("")}</div><div class="row"><input id="newType" placeholder="新增自定义活动" style="flex:1">${btn("添加","add-type","primary small")}</div></div><div class="panel stack"><h2>历史导入档案</h2><p class="small muted">有冲突的导入会保留完整原始 JSON，以免丢失记录。不会把咨询数据解密。</p>${state.workspace.imports.map(x=>`<div class="row between"><span class="small">${esc(x.date||"")} · ${esc(x.name||"旧版备份")}</span>${btn("导出档案","export-import","small",x.id)}</div>`).join("")||empty("暂无导入档案")}</div><div class="panel stack"><h2>恢复点</h2><p class="muted">可以导出最近一次完整恢复前的浏览器数据，以防误操作。</p><div class="row">${btn("导出上次恢复前数据","export-rollback")}${btn("导出历程 CSV","export-history")}</div><p class="small muted">本站的访问密码用于界面锁定，只有独立咨询板块采用真正的加密存储。</p></div></div>`
+ `<div class="grid two"><div class="panel stack"><h2>完整工作站备份</h2><p class="muted">包含所有历史博士论文记录、科研项目、科研成果、论文投稿、期刊审稿、个人奖励、每日记录（含原文献历史数据），以及加密后的咨询数据。</p><div class="row">${btn("导出完整 JSON","export-backup","primary")}${btn("恢复完整备份","import-full")}</div><div class="small muted">恢复会替换当前版本；恢复前会先保留当前数据的回滚副本。</div></div><div class="panel stack"><h2>迁移旧版博士论文</h2><p class="muted">同一浏览器、相同网站地址下可以自动读取原存储；否则请在旧版网页的“备份与恢复”中导出 JSON，再导入这里。</p><div class="row">${btn("导入旧版 JSON","import-legacy","primary")}${btn("导出旧存储原始记录","export-old")}</div><div class="small muted">数据合并不会覆盖同日的新版记录；发生冲突的原备份会保存在导入档案。</div></div><div class="panel stack"><h2>当前记录</h2><div class="row between"><span>每日计划与复盘</span><strong>${n} 天</strong></div><div class="row between"><span>论文历史推进及里程碑</span><strong>${progress} 条</strong></div><div class="row between"><span>博士论文章节</span><strong>${state.sections.length} 个</strong></div><div class="row between"><span>科研项目 / 科研成果</span><strong>${state.workspace.projects.length} / ${state.workspace.papers.filter(x=>x.stage==="已发表").length+state.workspace.books.length+state.workspace.software.length}</strong></div><div class="row between"><span>论文投稿 / 期刊审稿 / 个人奖励</span><strong>${state.workspace.papers.filter(x=>x.stage!=="已发表").length} / ${state.workspace.reviews.length} / ${state.workspace.awards.length}</strong></div>${state.workspace.literature.length?'<div class="small muted">原文献阅读记录 '+state.workspace.literature.length+' 条，仍保留在完整备份中。</div>':""}<div class="small muted">${state.workspace.migrationSource?"旧版迁移来源：浏览器原始存储":"尚未检测到同地址自动迁移记录或使用手动导入"}</div></div><div class="panel stack"><h2>活动类型</h2><div class="row">${state.workspace.activities.map(x=>badge(x,"neutral")).join("")}</div><div class="row"><input id="newType" placeholder="新增自定义活动" style="flex:1">${btn("添加","add-type","primary small")}</div></div><div class="panel stack"><h2>历史导入档案</h2><p class="small muted">有冲突的导入会保留完整原始 JSON，以免丢失记录。不会把咨询数据解密。</p>${state.workspace.imports.map(x=>`<div class="row between"><span class="small">${esc(x.date||"")} · ${esc(x.name||"旧版备份")}</span>${btn("导出档案","export-import","small",x.id)}</div>`).join("")||empty("暂无导入档案")}</div><div class="panel stack"><h2>恢复点</h2><p class="muted">可以导出最近一次完整恢复前的浏览器数据，以防误操作。</p><div class="row">${btn("导出上次恢复前数据","export-rollback")}${btn("导出历程 CSV","export-history")}</div><p class="small muted">本站的访问密码用于界面锁定，只有独立咨询板块采用真正的加密存储。</p></div></div>`
 }
 function field(name,label,value="",type="text",options=[],full=false,required=false){const v=esc(value??""),r=required?"required":"";return `<label class="field ${full?"full":""}"><span>${esc(label)}${required?" *":""}</span>${type==="textarea"?`<textarea name="${name}" ${r}>${v}</textarea>`:type==="select"?`<select name="${name}" ${r}>${opt(options,value)}</select>`:`<input name="${name}" type="${type}" value="${v}" ${type==="number"?'min="0" step="1"':""} ${r}>`}</label>`}
 function editor(title,fields,callback){$("editorTitle").textContent=title;$("editorBody").innerHTML=`<div class="formgrid">${fields.join("")}</div>`;editorCallback=callback;$("editor").showModal()}
@@ -368,13 +404,184 @@ function upsert(list,id,record){const i=list.findIndex(x=>x.id===id);if(i>=0)lis
 function openTask(id){if(page==="daily")saveDailyFields();const p=planAt(dailyDate),old=array(p?.taskItems).find(x=>String(x.id)===String(id))||{};editor(id?"编辑任务":"添加任务",[field("text","任务内容",old.text,"textarea",[],true,true),field("projectId","所属项目",old.projectId??"", "select",projectOptions(old.projectId)),field("type","活动类型",old.type||"其他工作","select",state.workspace.activities),field("minutes","用时（分钟，可选）",old.minutes,"number"),field("note","推进记录",old.note,"textarea",[],true)],v=>{const p=ensurePlan(dailyDate);upsert(p.taskItems,old.id,{...v,minutes:number(v.minutes),done:old.done||false});checkStatus(p);persist();render()})}
 function openProject(id){const old=state.workspace.projects.find(x=>x.id===id)||{};editor(id?"编辑科研项目":"新建科研项目",[field("name","项目名称",old.name,"text",[],true,true),field("status","当前状态",old.status||"计划中","select",PROJECT_STATUSES),field("deadline","截止日期",old.deadline,"date"),field("description","研究目标与项目简介",old.description,"textarea",[],true),field("next","下一步计划",old.next,"textarea",[],true)],v=>{upsert(state.workspace.projects,old.id,v);persist();render()})}
 function openSection(name){const old=state.sections.find(x=>x.name===name);if(!old)return;editor("编辑 · "+name,[field("words","当前字数（手动校准）",old.words,"number",[],false,true),field("status","章节状态",old.status||"未开始","select",SECTION_STATUSES),field("detail","备注",old.detail,"textarea",[],true),field("next","下一步",old.next,"textarea",[],true)],v=>{const prev=number(old.words)||0,prevStatus=old.status,words=number(v.words)||0;old.baseWords=words-historicalNet(state,name);old.status=v.status;old.detail=v.detail;old.next=v.next;recomputeSections();const changes=[];if(prev!==words)changes.push("当前字数校准 "+fmt(prev)+" → "+fmt(words)+"（"+signed(words-prev)+"）");if(prevStatus!==v.status)changes.push("状态「"+prevStatus+"」→「"+v.status+"」");if(changes.length)state.journey.push({id:uid(),date:today(),section:name,start:prev,end:words,net:words-prev,text:changes.join("；")});persist();render()})}
-function openPaper(id){const old=state.workspace.papers.find(x=>x.id===id)||{};editor(id?"编辑论文":"新增论文",[field("title","论文标题",old.title,"textarea",[],true,true),field("projectId","所属项目",old.projectId,"select",projectOptions(old.projectId)),field("stage","当前阶段",old.stage||"构思","select",PAPER_STAGES),field("journal","目标 / 发表期刊",old.journal),field("doi","DOI / 链接",old.doi),field("submitted","投稿日期",old.submitted,"date"),field("deadline","返修或其他截止日期",old.deadline,"date"),field("accepted","接收日期",old.accepted,"date"),field("published","发表日期",old.published,"date"),field("note","备注与后续安排",old.note,"textarea",[],true)],v=>{upsert(state.workspace.papers,old.id,v);persist();render()})}
 function openLiterature(id){const old=state.workspace.literature.find(x=>x.id===id)||{};editor(id?"编辑阅读记录":"添加文献",[field("title","文献标题",old.title,"textarea",[],true,true),field("author","作者",old.author),field("year","年份",old.year),field("projectId","所属项目",old.projectId,"select",projectOptions(old.projectId)),field("status","阅读状态",old.status||"待读","select",["待读","阅读中","已阅读","需复读"]),field("date","阅读日期",old.date||today(),"date"),field("keywords","关键词",old.keywords),field("doi","DOI / 原文链接",old.doi,"text",[],true),field("findings","核心观点、研究发现",old.findings,"textarea",[],true),field("insight","对自己研究的启发",old.insight,"textarea",[],true)],v=>{upsert(state.workspace.literature,old.id,v);persist();render()})}
 function openCounsel(kind,id){if(!vault||vaultBusy)return;const key={case:"cases",session:"sessions",growth:"growth"}[kind],old=vault[key].find(x=>x.id===id)||{};let fields;
  if(kind==="case")fields=[field("code","匿名个案编号",old.code,"text",[],false,true),field("name","称谓 / 自用备注",old.name),field("status","咨询状态",old.status||"进行中","select",["待开始","进行中","暂停","已结束"]),field("start","首次咨询日期",old.start,"date"),field("background","基本情况与咨询目标",old.background,"textarea",[],true),field("note","工作备注",old.note,"textarea",[],true)];
  if(kind==="session")fields=[field("caseId","关联个案",old.caseId,"select",[["","未指定"],...vault.cases.map(c=>[c.id,c.code+(c.name?" · "+c.name:"")])]),field("status","状态",old.status||"已预约","select",["已预约","已完成","已取消","待改期"]),field("date","咨询日期",old.date||today(),"date",[],false,true),field("time","时间",old.time,"time"),field("minutes","咨询时长（分钟）",old.minutes,"number"),field("summary","咨询内容与主要议题",old.summary,"textarea",[],true),field("method","干预方法与咨询进展",old.method,"textarea",[],true),field("next","后续计划与反思",old.next,"textarea",[],true)];
  if(kind==="growth")fields=[field("type","类型",old.type||"咨询督导","select",["咨询督导","培训","专业阅读","个人反思","其他"]),field("date","日期",old.date||today(),"date",[],false,true),field("title","主题",old.title,"text",[],true,true),field("minutes","时长（分钟）",old.minutes,"number"),field("note","学习收获与专业反思",old.note,"textarea",[],true)];
  editor(({case:"个案",session:"预约 / 咨询记录",growth:"专业成长记录"})[kind],fields,async v=>{if(!vault)throw Error("咨询板块已锁定");const before=clone(vault);upsert(vault[key],old.id,{...v,...("minutes" in v?{minutes:number(v.minutes)}:{})});if(!await saveVault()){vault=before;throw Error("保存失败")}render()})}
+// 科研成果、投稿、审稿与个人奖励：保留旧版论文数组，按阶段动态分流。
+let achievementTab="papers",reviewQuery="",awardQuery="";
+const BOOK_STAGES=["计划中","撰写中","待出版","已出版","暂停"];
+const SOFTWARE_STAGES=["开发中","申请中","已登记","其他"];
+const REVIEW_STAGES=["待回复","待审稿","审稿中","已提交","已婉拒","已取消"];
+const AWARD_LEVELS=["国家级","省部级","市级","校级","院级","其他"];
+const REGEX_DOI=/10\.\d{4,9}\/[^\s<>"'\[\]{}]+/i;
+function cleanDoi(s){let m=String(s||"").match(REGEX_DOI)?.[0]||"";m=m.replace(/[.,;，。；]+$/,"");while(m.endsWith(")")&&(m.match(/\(/g)||[]).length<(m.match(/\)/g)||[]).length)m=m.slice(0,-1);return m}
+function citationLink(s){const d=cleanDoi(s);if(d)return "https://doi.org/"+d;const v=String(s||"").trim();return /^https?:\/\/[^\s<>"']+$/i.test(v)?v:""}
+const textValue=x=>String(x??"").trim();
+const noPeriod=s=>textValue(s).replace(/[.。]+$/,"");
+function sentence(s){const v=textValue(s);return !v?"":/[.!?。！？]$/.test(v)?v:v+"."}
+function authorInitials(given){
+ const clean=textValue(given);if(!clean)return "";
+ if(/[\u3400-\u9fff]/.test(clean))return clean;
+ return clean.split(/\s+/).filter(Boolean).map(part=>part.split("-").filter(Boolean).map(bit=>{const initials=bit.match(/\p{L}(?=\.)/gu);if(initials?.length>1)return initials.map(x=>x.toUpperCase()+".").join(" ");const letter=bit.match(/\p{L}/u)?.[0];return letter?letter.toUpperCase()+".":""}).join("-")).join(" ")
+}
+function authorToken(s){
+ const v=textValue(s).replace(/^&\s*/,"");if(!v)return "";
+ if(/[\u3400-\u9fff]/.test(v)&&!/[A-Za-z]/.test(v))return v.replace(/[,，\s]+/g,"");
+ if(v.includes(",")){const [family,...given]=v.split(",");return textValue(family)+(given.join(",").trim()?", "+authorInitials(given.join(",")):"")}
+ if(/\b(?:association|university|institute|organization|committee|society|department|team|group|corporation)\b/i.test(v))return v;
+ const parts=v.split(/\s+/);if(parts.length<2)return v;const family=parts.pop();return family+", "+authorInitials(parts.join(" "))
+}
+function splitAuthors(raw){
+ const v=textValue(raw);if(!v)return [];
+ if(/[\n;；、]/.test(v))return v.split(/[\n;；、]+/).map(authorToken).filter(Boolean);
+ // Recognize already formatted APA names without confusing family-name commas with list separators.
+ let rest=v,apa=[];
+ while(rest){const m=rest.match(/^([^,]+?),\s*((?:\p{L}\.(?:-?|\s*))+)(?=\s*(?:,|&|$))/u);if(!m)break;apa.push(textValue(m[1])+", "+authorInitials(m[2]));rest=rest.slice(m[0].length).replace(/^\s*(?:,\s*)?(?:&\s*)?/,"")}
+ if(apa.length&&!rest.trim())return apa;
+ if(v.includes("…")||v.includes("..."))return [v];
+ const parts=v.replace(/\s+(?:and|&)\s+/gi,", ").replace(/，/g,",").split(",").map(textValue).filter(Boolean);
+ if(parts.length>2&&parts.every(x=>/\s/.test(x)||/[\u3400-\u9fff]/.test(x)))return parts.map(authorToken).filter(Boolean);
+ if(parts.length>2&&parts.length%2===0&&parts.every(x=>! /\s/.test(x)))return Array.from({length:parts.length/2},(_,i)=>authorToken(parts[2*i]+", "+parts[2*i+1]));
+ if(parts.length===2&&parts.every(x=>/[\u3400-\u9fff]/.test(x)))return parts;
+ if(parts.length===2&&parts.every(x=>/\s/.test(x)))return parts.map(authorToken);
+ return [authorToken(v)];
+}
+function formatAuthors(raw){
+ const a=splitAuthors(raw).filter(Boolean);if(a.length<=1)return a[0]||"";
+ if(a.length>20)return a.slice(0,19).join(", ")+", … "+a[a.length-1];
+ return a.slice(0,-1).join(", ")+", & "+a[a.length-1];
+}
+function pubYear(p){return textValue(p.pubYear||p.year||p.published).match(/\b(?:18|19|20|21)\d{2}\b/)?.[0]||""}
+function formatAPA(p,kind="paper"){
+ const authors=formatAuthors(p.authors),year=pubYear(p),title=textValue(p.title),journal=textValue(p.journal),publisher=textValue(p.publisher),volume=textValue(p.volume),issue=textValue(p.issue),pages=textValue(p.pages).replace(/(\d)\s*[-—]\s*(\d)/g,"$1–$2"),article=textValue(p.articleNumber).replace(/^(?:Article|文章编号)\s*/i,""),edition=textValue(p.edition),link=citationLink(p.doi);
+ const missing=[];if(!authors)missing.push("作者");if(!year)missing.push("发表年份");if(!title)missing.push("标题");if(kind==="book"?!publisher:!journal)missing.push(kind==="book"?"出版社":"期刊");
+ let text="",html="";const add=(v,h)=>{text+=v;html+=h===undefined?esc(v):h};
+ const date="("+(year||"n.d.")+"). ";
+ if(authors){add(sentence(authors)+" "+date);if(title){if(kind==="book")add(noPeriod(title),"<em>"+esc(noPeriod(title))+"</em>");else add(sentence(title)+" ")}}
+ else{if(title){if(kind==="book")add(noPeriod(title),"<em>"+esc(noPeriod(title))+"</em>");else add(sentence(title)+" ")}if(kind==="book")add(". ");add(date)}
+ if(kind==="book"){
+  if(authors){if(edition)add(" ("+edition.replace(/^\(|\)$/g,"")+")");if(title)add(". ")}
+  if(publisher)add(sentence(publisher));
+ }else if(journal){
+  add(journal,"<em>"+esc(journal)+"</em>");
+  if(volume){add(", ");add(volume,"<em>"+esc(volume)+"</em>")}
+  if(issue)add("("+issue+")");
+  if(article)add(", Article "+article);else if(pages)add(", "+pages);
+  add(".");
+ }
+ if(link){if(text&&!text.endsWith(" "))add(" ");add(link,'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(link)+"</a>")}
+ return {text:text.trim(),html:html.trim(),missing,authors,year};
+}
+const FIELD_LABELS={
+ title:["title","article title","book title","论文题目","论文标题","题目","标题","著作名称","书名"],
+ authors:["author","authors","作者","全体作者","author(s)"],
+ pubYear:["year","publication year","published year","发表年份","出版年份","年份","发表时间","publication date","published","出版时间"],
+ journal:["journal","journal name","container-title","期刊","期刊名称","刊名"],
+ volume:["volume","vol.","vol","卷","卷号"],issue:["issue","no.","number","期","期号"],
+ pages:["pages","page","pp.","页码","页数","起止页码"],articleNumber:["article number","article no.","article id","文章编号","文章号"],
+ publisher:["publisher","出版社","出版单位"],edition:["edition","版次","版本"],isbn:["isbn","书号"],doi:["doi","digital object identifier","链接","doi链接","DOI URL"]
+};
+function labelKey(k){const x=k.trim().toLowerCase();return Object.keys(FIELD_LABELS).find(key=>FIELD_LABELS[key].some(a=>a.toLowerCase()===x))}
+function parsePublication(raw,kind="paper"){
+ const source=textValue(raw),out={};if(!source)return out;
+ const doi=cleanDoi(source);if(doi)out.doi=doi;
+ // Labeled bibliographic text (Chinese/English), with continuation lines for author lists.
+ let active="";
+ for(const line of source.split(/\r?\n/)){
+  const m=line.match(/^\s*([^:：]{1,35})\s*[:：]\s*(.*?)\s*$/);const key=m&&labelKey(m[1]);
+  if(key){if(m[2])out[key]=out[key]?out[key]+"\n"+m[2]:m[2];active=key}
+  else if(active==="authors"&&textValue(line)&&!cleanDoi(line)&&!m)out.authors=(out.authors?out.authors+"\n":"")+line.trim();
+  else active="";
+ }
+ // RIS records from journal sites and reference managers.
+ const ris={AU:"authors",A1:"authors",TI:"title",T1:"title",JO:"journal",JF:"journal",JA:"journal",PY:"pubYear",Y1:"pubYear",VL:"volume",IS:"issue",PB:"publisher",ET:"edition",SN:"isbn",DO:"doi"};
+ let sp="",ep="";
+ for(const line of source.split(/\r?\n/)){const m=line.match(/^([A-Z0-9]{2})\s+-\s*(.+)$/);if(!m)continue;const k=ris[m[1]],v=m[2].trim();if(m[1]==="SP")sp=v;if(m[1]==="EP")ep=v;if(k==="authors")out[k]=(out[k]?out[k]+"\n":"")+v;else if(k&&!out[k])out[k]=v}
+ if(sp&&!out.pages)out.pages=sp+(ep?"–"+ep:"");
+ // APA formatted journal reference: Authors (year). Title. Journal, volume(issue), pages.
+ const clean=source.replace(/https?:\/\/(?:dx\.)?doi\.org\/[^\s]+/gi,"").replace(/\bdoi\s*:\s*10\.\d{4,9}\/[^\s]+/gi,"").replace(/\s+/g," ").trim();
+ const apa=clean.match(/^(.+?)\s*\(((?:18|19|20|21)\d{2})[a-z]?\)\.\s*(.+)$/i);
+ if(apa&&!Object.keys(out).some(k=>["title","journal","publisher"].includes(k))){
+  out.authors=out.authors||apa[1].trim();out.pubYear=out.pubYear||apa[2];let body=apa[3].trim().replace(/\s*\.$/,"");
+  if(kind==="book"){const pivot=body.lastIndexOf(". ");if(pivot>0){out.title=body.slice(0,pivot);out.publisher=body.slice(pivot+2);const ed=out.title.match(/\s*\(([^)]+(?:ed\.|版))\)\s*$/i);if(ed){out.edition=ed[1];out.title=out.title.slice(0,ed.index)}}}
+  else{const tails=[...body.matchAll(/,\s*(\d+)\s*(?:\(([^)]+)\))?(?:\s*,\s*(?:((?:Article|文章编号))\s+)?([^,]+))?\s*$/gi)];const tail=tails[0];if(tail){const prefix=body.slice(0,tail.index),pivot=prefix.lastIndexOf(". ");if(pivot>0){out.title=prefix.slice(0,pivot);out.journal=prefix.slice(pivot+2);out.volume=tail[1];if(tail[2])out.issue=tail[2];if(tail[4])out[tail[3]?"articleNumber":"pages"]=tail[4].trim().replace(/\.$/,"")}}else{const pivot=body.lastIndexOf(". ");if(pivot>0){out.title=body.slice(0,pivot);out.journal=body.slice(pivot+2)}}}
+ }
+ if(out.pubYear)out.pubYear=out.pubYear.match(/\b(?:18|19|20|21)\d{2}\b/)?.[0]||"";
+ if(out.doi)out.doi=cleanDoi(out.doi)||out.doi;
+ return Object.fromEntries(Object.entries(out).filter(([k,v])=>textValue(v)));
+}
+function crossrefToPublication(m,kind){
+ const a=array(m.author).map(x=>{if(x.family){if(/[\u3400-\u9fff]/.test(x.family)&&/[\u3400-\u9fff]/.test(x.given||""))return x.family+(x.given||"");return x.family+(x.given?", "+authorInitials(x.given):"")}return x.name||""}).filter(Boolean);
+ const dates=m.published?.["date-parts"]?.[0]||m["published-print"]?.["date-parts"]?.[0]||m["published-online"]?.["date-parts"]?.[0]||m.issued?.["date-parts"]?.[0];
+ const strip=v=>textValue(v).replace(/<[^>]*>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+ const data={title:strip(array(m.title)[0]),authors:a.join("\n"),pubYear:dates?.[0]?String(dates[0]):"",journal:strip(array(m["container-title"])[0]),volume:m.volume,issue:m.issue,pages:m["article-number"]?"":m.page,articleNumber:m["article-number"],publisher:m.publisher,edition:m["edition-number"]?m["edition-number"]+" ed.":"",isbn:array(m.ISBN)[0],doi:m.DOI};
+ if(dates?.length===3)data.published=dates[0]+"-"+String(dates[1]).padStart(2,"0")+"-"+String(dates[2]).padStart(2,"0");
+ return Object.fromEntries(Object.entries(data).filter(([k,v])=>textValue(v)));
+}
+const formField=name=>$("editorForm").elements.namedItem(name);
+function fillPublicationFields(values,overwrite=false){let count=0;for(const [k,v] of Object.entries(values)){const el=formField(k);if(el&&textValue(v)&&(overwrite||!textValue(el.value))){el.value=v;count++}}return count}
+function publicationPreview(kind){const box=$("apaPreview");if(!box)return;const a=formatAPA(Object.fromEntries(new FormData($("editorForm"))),kind);box.innerHTML=a.html||'<span class="muted">填写或识别发表信息后显示 APA 引用。</span>';const status=$("apaMissing");status.textContent=a.missing.length?"待补充："+a.missing.join("、"):"基础信息完整 · 请核对作者顺序、大小写、卷期及页码"}
+function setupPublicationEditor(kind){
+ const body=$("editorBody");body.insertAdjacentHTML("afterbegin",'<div class="publication-import"><h3>识别发表信息</h3><p class="small muted">可粘贴 APA 引用、带字段名称的中英文出版信息或 RIS 文本；也可按 DOI 联网查询公开书目信息。</p><div class="row" style="margin-top:9px"><button type="button" class="btn primary small" id="recognizePublication">识别并填入</button><button type="button" class="btn small" id="lookupPublication">按 DOI 查询</button></div><p class="small muted" id="publicationStatus" aria-live="polite"></p></div>');
+ body.insertAdjacentHTML("beforeend",'<div class="apa-preview-box"><h3>APA 7 预览</h3><div id="apaPreview" class="apa-citation"></div><div id="apaMissing" class="small muted"></div></div>');
+ const source=formField("publishedSource"),status=$("publicationStatus"),lookup=$("lookupPublication");
+ function recognize(overwrite){const data=parsePublication(source.value,kind),n=fillPublicationFields(data,overwrite);status.textContent=n?"已填入 "+n+" 项可识别信息，请核对后保存。":Object.keys(data).length?"已识别的信息与现有字段重合，可点击“识别并填入”更新。":"未识别到结构化字段，可补充 DOI 或手动填写。";publicationPreview(kind)}
+ source.addEventListener("paste",()=>setTimeout(()=>{if(document.getElementById("apaPreview"))recognize(false)},30));
+ $("recognizePublication").onclick=()=>recognize(true);
+ lookup.onclick=async()=>{const doi=cleanDoi(formField("doi")?.value)||cleanDoi(source.value);if(!doi){status.textContent="请先粘贴或填写 DOI。";return}lookup.disabled=true;status.textContent="正在查询公开 DOI 元数据…";const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const res=await fetch("https://api.crossref.org/works/"+encodeURIComponent(doi),{signal:controller.signal});if(!res.ok)throw Error("未获得 DOI 书目信息");const payload=await res.json(),data=crossrefToPublication(payload.message||{},kind);if($("lookupPublication")!==lookup)return;const n=fillPublicationFields(data,true);status.textContent="查到 "+n+" 项书目信息，请核对作者、标题、卷期、页码或文章编号。";publicationPreview(kind)}catch{if($("lookupPublication")===lookup)status.textContent="暂时无法查询 DOI，请尝试粘贴引用信息或手动填写。"}finally{clearTimeout(timer);lookup.disabled=false}};
+ $("editorForm").oninput=()=>{if($("apaPreview"))publicationPreview(kind)};
+ publicationPreview(kind)
+}
+function bibliographyFields(old,kind){
+ return [field("publishedSource","粘贴发表 / 出版信息（可选）",old.publishedSource,"textarea",[],true),field("title",kind==="book"?"著作名称":"论文标题",old.title,"textarea",[],true,true),field("authors","作者（建议每位作者一行：姓, 名／APA格式）",old.authors,"textarea",[],true),field("pubYear","发表 / 出版年份",pubYear(old)),...kind==="book"?[field("publisher","出版社",old.publisher),field("edition","版次（非第一版填写，如 2nd ed.）",old.edition),field("isbn","ISBN",old.isbn)]:[field("journal","期刊全称",old.journal),field("volume","卷号",old.volume),field("issue","期号",old.issue),field("pages","页码（如 120–135）",old.pages),field("articleNumber","文章编号（如 1705）",old.articleNumber)],field("doi","DOI / 原文链接",old.doi,"text",[],true)]
+}
+function openPaper(id,preset="构思"){
+ const old=state.workspace.papers.find(x=>x.id===id)||{},fields=bibliographyFields(old,"paper");
+ editor(id?"编辑论文记录":preset==="已发表"?"新增已发表论文":"新增投稿记录",[...fields,field("projectId","所属项目",old.projectId,"select",projectOptions(old.projectId)),field("stage","当前阶段",old.stage||preset,"select",PAPER_STAGES),field("submitted","投稿日期",old.submitted,"date"),field("deadline","返修或其他截止日期",old.deadline,"date"),field("accepted","接收日期",old.accepted,"date"),field("published","发表日期",old.published,"date"),field("note","备注与后续安排",old.note,"textarea",[],true)],v=>{v.doi=cleanDoi(v.doi)||v.doi;upsert(state.workspace.papers,old.id,v);persist();if(v.stage==="已发表"&&page==="submissions"){achievementTab="papers";navigate("papers")}else if(v.stage!=="已发表"&&page==="papers"){navigate("submissions")}else render()});
+ setupPublicationEditor("paper");
+}
+function openBook(id){const old=state.workspace.books.find(x=>x.id===id)||{};editor(id?"编辑著作":"新增著作",[...bibliographyFields(old,"book"),field("stage","出版状态",old.stage||"已出版","select",BOOK_STAGES),field("published","出版日期",old.published,"date"),field("projectId","所属项目",old.projectId,"select",projectOptions(old.projectId)),field("role","本人署名 / 角色",old.role),field("note","备注",old.note,"textarea",[],true)],v=>{v.doi=cleanDoi(v.doi)||v.doi;upsert(state.workspace.books,old.id,v);persist();render()});setupPublicationEditor("book")}
+function openSoftware(id){const old=state.workspace.software.find(x=>x.id===id)||{};editor(id?"编辑软件著作权":"新增软件著作权",[field("title","软件名称",old.title,"text",[],true,true),field("holders","著作权人",old.holders,"textarea",[],true),field("version","软件版本",old.version),field("registrationNo","登记号",old.registrationNo),field("registrationDate","登记日期",old.registrationDate,"date"),field("stage","状态",old.stage||"已登记","select",SOFTWARE_STAGES),field("projectId","所属项目",old.projectId,"select",projectOptions(old.projectId)),field("note","证书有关信息 / 备注",old.note,"textarea",[],true)],v=>{upsert(state.workspace.software,old.id,v);persist();render()})}
+function openReview(id){const old=state.workspace.reviews.find(x=>x.id===id)||{};editor(id?"编辑审稿任务":"新增期刊审稿",[field("journal","期刊名称",old.journal,"text",[],true,true),field("manuscriptId","稿件编号",old.manuscriptId),field("round","审稿轮次",old.round||"第1轮"),field("title","论文题目（选填）",old.title,"textarea",[],true),field("invited","受邀日期",old.invited||today(),"date"),field("accepted","接受邀请日期",old.accepted,"date"),field("deadline","审稿截止日期",old.deadline,"date"),field("submitted","提交审稿日期",old.submitted,"date"),field("status","审稿状态",old.status||"待回复","select",REVIEW_STAGES),field("recommendation","审稿建议",old.recommendation||"","select",["","接收","小修","大修","拒稿","其他"]),field("note","审稿工作备注",old.note,"textarea",[],true)],v=>{upsert(state.workspace.reviews,old.id,v);persist();render()})}
+function openAward(id){const old=state.workspace.awards.find(x=>x.id===id)||{};editor(id?"编辑个人奖励":"新增个人奖励",[field("title","奖励 / 荣誉名称",old.title,"text",[],true,true),field("level","奖励级别",old.level||"校级","select",AWARD_LEVELS),field("grade","获奖等次（如一等奖、优秀奖）",old.grade),field("category","奖励类别",old.category||"其他","select",["科研","教学","教研","心理咨询","综合荣誉","其他"]),field("date","获奖日期",old.date,"date"),field("issuer","授予单位",old.issuer,"text",[],true),field("role","本人排名 / 角色",old.role),field("certificate","证书编号／链接",old.certificate),field("note","备注",old.note,"textarea",[],true)],v=>{upsert(state.workspace.awards,old.id,v);persist();render()})}
+const matchesText=(x,q)=>!q||Object.values(x).filter(v=>typeof v==="string").join(" ").toLowerCase().includes(q);
+function achievementTabs(){return '<div class="tabs achievement-tabs">'+[["papers","已发表论文"],["books","著作"],["software","软件著作权"]].map(([key,label])=>'<button class="'+(achievementTab===key?"active":"")+'" type="button" data-action="achievement-tab" data-id="'+key+'">'+label+"</button>").join("")+"</div>"}
+function citationCard(x,kind){
+ const apa=formatAPA(x,kind),book=kind==="book";
+ return '<div class="citation-card"><div class="apa-citation">'+(apa.html||esc(x.title||"未填写标题"))+'</div><div class="citation-meta row between"><div class="row">'+badge(book?x.stage||"已出版":"已发表","green")+(x.projectId?badge(getProject(x.projectId),"neutral"):"")+(book&&x.isbn?'<span class="small muted">ISBN '+esc(x.isbn)+"</span>":"")+(apa.missing.length?'<span class="small incomplete">待补充：'+esc(apa.missing.join("、"))+"</span>":"")+'</div><div class="row">'+btn("复制 APA","copy-apa","small",kind+"|"+x.id)+btn("编辑",book?"edit-book":"edit-paper","small",x.id)+btn("删除",book?"delete-book":"delete-paper","small danger",x.id)+'</div></div></div>';
+}
+function renderPapers(){
+ const q=paperQuery.toLowerCase(),published=state.workspace.papers.filter(x=>x.stage==="已发表"),books=state.workspace.books,software=state.workspace.software;
+ const top=head("科研成果","已发表论文、著作和软件著作权，与投稿和审稿工作分开管理。",achievementTab==="papers"?btn("＋ 新增已发表论文","new-publication","primary"):achievementTab==="books"?btn("＋ 新增著作","new-book","primary"):btn("＋ 新增软件著作权","new-software","primary"));
+ let rows,body;
+ if(achievementTab==="papers"){rows=published.filter(x=>matchesText(x,q)).sort((a,b)=>pubYear(b).localeCompare(pubYear(a)));body=rows.map(x=>citationCard(x,"paper")).join("")||empty("暂无已发表论文")}
+ else if(achievementTab==="books"){rows=books.filter(x=>matchesText(x,q)).sort((a,b)=>pubYear(b).localeCompare(pubYear(a)));body=rows.map(x=>x.stage==="已出版"?citationCard(x,"book"):'<div class="citation-card"><div class="row between"><strong>'+esc(x.title)+'</strong>'+badge(x.stage)+'</div><div class="row between"><span class="small muted">'+esc(x.publisher||"未设置出版社")+'</span><div class="row">'+btn("编辑","edit-book","small",x.id)+btn("删除","delete-book","small danger",x.id)+'</div></div></div>').join("")||empty("暂无著作记录")}
+ else{rows=software.filter(x=>matchesText(x,q)).sort((a,b)=>textValue(b.registrationDate).localeCompare(textValue(a.registrationDate)));body=table(["软件名称","著作权人","登记号","登记日期","状态","操作"],rows.map(x=>'<tr><td><strong>'+esc(x.title)+'</strong><div class="small muted">'+esc(x.version||"")+'</div></td><td>'+esc(x.holders||"—")+'</td><td>'+esc(x.registrationNo||"—")+'</td><td>'+esc(x.registrationDate||"—")+'</td><td>'+badge(x.stage,x.stage==="已登记"?"green":"")+'</td><td><div class="actions">'+btn("编辑","edit-software","small",x.id)+btn("删除","delete-software","small danger",x.id)+'</div></td></tr>'))}
+ return top+'<div class="grid three" style="margin-bottom:17px">'+metric("已发表论文",published.length,"篇","tint-purple")+metric("著作",books.filter(x=>x.stage==="已出版").length,"部已出版","tint-green")+metric("软件著作权",software.filter(x=>x.stage==="已登记").length,"项已登记","tint-blue")+'</div><div class="panel">'+achievementTabs()+'<div class="filter" style="margin-bottom:14px"><input id="paperQuery" placeholder="搜索标题、作者、登记号…" value="'+esc(paperQuery)+'"><span class="small muted">共 '+rows.length+' 项</span></div><div class="stack">'+body+'</div></div>'
+}
+function renderSubmissions(){
+ const q=paperQuery.toLowerCase(),all=state.workspace.papers.filter(x=>x.stage!=="已发表"),rows=all.filter(x=>matchesText(x,q));
+ return head("论文投稿","管理自己的论文从构思、投稿、审理、返修直到接收；标记“已发表”后自动归入科研成果。",btn("＋ 新增投稿记录","new-paper","primary"))+'<div class="grid four" style="margin-bottom:16px">'+metric("撰写 / 待投稿",all.filter(x=>["构思","数据分析","撰写中","修改中","待投稿"].includes(x.stage)).length,"篇","tint-purple")+metric("投稿 / 审理中",all.filter(x=>["已投稿","审稿中","返修已提交"].includes(x.stage)).length,"篇","tint-rose")+metric("待返修",all.filter(x=>x.stage==="待返修").length,"篇","tint-blue")+metric("已接收 / 校样",all.filter(x=>["已接收","校样中"].includes(x.stage)).length,"篇","tint-green")+'</div><div class="panel"><div class="filter" style="margin-bottom:15px"><input id="paperQuery" placeholder="搜索标题、期刊、状态…" value="'+esc(paperQuery)+'"><span class="small muted">共 '+rows.length+' 篇</span></div>'+table(["论文","目标期刊","阶段","投稿日期","截止日期","操作"],rows.map(x=>'<tr><td><strong>'+esc(x.title)+'</strong><div class="small muted">'+esc(getProject(x.projectId))+'</div></td><td>'+esc(x.journal||"—")+'</td><td>'+badge(x.stage)+'</td><td>'+esc(x.submitted||"—")+'</td><td>'+esc(x.deadline||"—")+'</td><td><div class="actions">'+btn("编辑","edit-paper","small",x.id)+btn("删除","delete-paper","small danger",x.id)+'</div></td></tr>'))+'</div>';
+}
+function renderReviews(){
+ const q=reviewQuery.toLowerCase(),all=state.workspace.reviews,open=all.filter(x=>["待回复","待审稿","审稿中"].includes(x.status)),done=all.filter(x=>x.status==="已提交"),rows=all.filter(x=>matchesText(x,q)).sort((a,b)=>textValue(b.invited).localeCompare(textValue(a.invited)));
+ return head("期刊审稿","独立管理作为审稿人接受的期刊审稿工作。",btn("＋ 新增审稿任务","new-review","primary"))+'<div class="grid three" style="margin-bottom:16px">'+metric("待处理审稿",open.length,"项","tint-purple")+metric("已提交意见",done.length,"项","tint-green")+metric("本年已提交",done.filter(x=>textValue(x.submitted).startsWith(today().slice(0,4))).length,"项","tint-blue")+'</div><div class="panel"><div class="filter" style="margin-bottom:15px"><input id="reviewQuery" placeholder="搜索期刊、稿件编号、标题…" value="'+esc(reviewQuery)+'"><span class="small muted">共 '+rows.length+' 项</span></div>'+table(["期刊 / 稿件","轮次","截止日期","状态","审稿建议","提交日期","操作"],rows.map(x=>'<tr><td><strong>'+esc(x.journal)+'</strong><div class="small muted">'+esc([x.manuscriptId,x.title].filter(Boolean).join(" · "))+'</div></td><td>'+esc(x.round||"—")+'</td><td>'+esc(x.deadline||"—")+'</td><td>'+badge(x.status,x.status==="已提交"?"green":"")+'</td><td>'+esc(x.recommendation||"—")+'</td><td>'+esc(x.submitted||"—")+'</td><td><div class="actions">'+btn("编辑","edit-review","small",x.id)+btn("删除","delete-review","small danger",x.id)+'</div></td></tr>'))+'</div>';
+}
+function renderAwards(){
+ const q=awardQuery.toLowerCase(),all=state.workspace.awards,rows=all.filter(x=>matchesText(x,q)).sort((a,b)=>textValue(b.date).localeCompare(textValue(a.date)));
+ return head("个人奖励","积累科研、教学、咨询及综合荣誉和个人获奖记录。",btn("＋ 新增个人奖励","new-award","primary"))+'<div class="grid three" style="margin-bottom:16px">'+metric("累计奖励与荣誉",all.length,"项","tint-purple")+metric("本年获奖",all.filter(x=>textValue(x.date).startsWith(today().slice(0,4))).length,"项","tint-green")+metric("国家级 / 省部级",all.filter(x=>["国家级","省部级"].includes(x.level)).length,"项","tint-blue")+'</div><div class="panel"><div class="filter" style="margin-bottom:15px"><input id="awardQuery" placeholder="搜索奖励名称、级别、授予单位…" value="'+esc(awardQuery)+'"><span class="small muted">共 '+rows.length+' 项</span></div><div class="grid two">'+(rows.map(x=>'<div class="award-card"><div class="row between">'+badge(x.level)+badge(x.category,"neutral")+'</div><h3>'+esc(x.title)+'</h3><p class="small muted">'+esc([x.grade,x.issuer,x.date].filter(Boolean).join(" · ")||"尚未填写授予信息")+'</p>'+(x.role?'<p class="small muted">本人角色：'+esc(x.role)+'</p>':"")+'<div class="row" style="justify-content:flex-end">'+btn("编辑","edit-award","small",x.id)+btn("删除","delete-award","small danger",x.id)+'</div></div>').join("")||empty("暂无个人奖励记录"))+'</div></div>';
+}
+async function copyAPA(id){
+ const [kind,rawId]=id.split("|"),x=(kind==="book"?state.workspace.books:state.workspace.papers).find(r=>String(r.id)===rawId);if(!x)return;
+ const a=formatAPA(x,kind);
+ try{if(navigator.clipboard&&typeof ClipboardItem!=="undefined"&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({"text/plain":new Blob([a.text],{type:"text/plain"}),"text/html":new Blob([a.html],{type:"text/html"})})]);toast("APA 引用已复制");return}}catch{}
+ try{await navigator.clipboard.writeText(a.text);toast("APA 引用文本已复制");return}catch{}
+ const area=document.createElement("textarea");area.value=a.text;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();const success=document.execCommand("copy");area.remove();toast(success?"APA 引用文本已复制":"无法自动复制，请选中引用文字手动复制");
+}
+
 function download(name,content,mime="application/json"){const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function exportHistory(){const rows=[["日期","项目","活动","任务","完成状态","时长(分钟)","备注","明日推进","论文起始字数","论文日终字数","论文净增","推进章节"]];for(const p of [...state.plans].sort((a,b)=>String(a.date).localeCompare(String(b.date)))){for(const t of array(p.taskItems))rows.push([p.date,getProject(t.projectId),t.type,t.text,t.done?"已完成":"未完成",t.minutes,t.note,"","","","",""]);rows.push([p.date,"每日复盘","复盘","",p.status,"",p.note,p.tomorrow,p.startWords,p.endWords,planNet(p),planSections(p).join("、")]);}for(const r of oldProgress())rows.push([r.date,"博士论文",r.origin,"","","",r.description,"","","",r.net,r.section]);const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");download("小许工作历程_"+today()+".csv",csv,"text/csv;charset=utf-8")}
 function validateBackup(raw){if(!raw||typeof raw!=="object"||!Array.isArray(raw.sections)||!raw.sections.every(s=>s&&typeof s.name==="string")||!["plans","daily","journey","milestones"].every(k=>raw[k]===undefined||Array.isArray(raw[k]))||!array(raw.plans).every(p=>p&&typeof p.date==="string"))throw Error("不是有效的工作站或旧版博士论文 JSON 备份");return raw}
@@ -418,7 +625,13 @@ async function handleAction(a,id){
  case "delete-day":flushDaily();if(confirm("确定删除 "+dailyDate+" 的计划、复盘、任务与论文当日推进记录？")){state.plans=state.plans.filter(x=>x.date!==dailyDate);recomputeSections();persist();render()}break;
  case "new-project":openProject("");break;case "edit-project":openProject(id);break;case "edit-section":openSection(id);break;
  case "project-history":historyProject=id;historyStart=historyEnd=historyQuery="";navigate("history");break;
- case "new-paper":openPaper("");break;case "edit-paper":openPaper(id);break;case "delete-paper":removeRecord(state.workspace.papers,id,"这篇论文的记录");break;
+ case "new-paper":openPaper("");break;case "new-publication":openPaper("","已发表");break;case "edit-paper":openPaper(id);break;case "delete-paper":removeRecord(state.workspace.papers,id,"这篇论文的记录");break;
+ case "achievement-tab":achievementTab=id;paperQuery="";render();break;
+ case "copy-apa":await copyAPA(id);break;
+ case "new-book":openBook("");break;case "edit-book":openBook(id);break;case "delete-book":removeRecord(state.workspace.books,id,"这条著作记录");break;
+ case "new-software":openSoftware("");break;case "edit-software":openSoftware(id);break;case "delete-software":removeRecord(state.workspace.software,id,"这条软件著作权记录");break;
+ case "new-review":openReview("");break;case "edit-review":openReview(id);break;case "delete-review":removeRecord(state.workspace.reviews,id,"这条审稿记录");break;
+ case "new-award":openAward("");break;case "edit-award":openAward(id);break;case "delete-award":removeRecord(state.workspace.awards,id,"这条个人奖励记录");break;
  case "new-literature":openLiterature("");break;case "edit-literature":openLiterature(id);break;case "delete-literature":removeRecord(state.workspace.literature,id,"这条文献记录");break;
  case "open-date":dailyDate=id;navigate("daily");break;
  case "filter-history":historyStart=$("historyStart").value;historyEnd=$("historyEnd").value;historyProject=$("historyProject").value;historyQuery=$("historyQuery").value;render();break;
@@ -444,7 +657,7 @@ document.addEventListener("change",e=>{
  if(page==="daily"&&(el.matches("[data-section-pick]")||["startWords","endWords","planStatus"].includes(el.id))){flushDaily();saveDailyFields();return}
  if(el.id==="importFile")onImport(el.files[0]);
 });
-document.addEventListener("input",e=>{const el=e.target;if(page==="daily"&&["planNote","planTomorrow","startWords","endWords"].includes(el.id)){updateNetPreview();clearTimeout(dailyTimer);dailyTimer=setTimeout(()=>{dailyTimer=null;saveDailyFields()},250);return}const map={projectQuery:v=>projectQuery=v,paperQuery:v=>paperQuery=v,litQuery:v=>litQuery=v,counselQuery:v=>counselQuery=v};if(map[el.id]){const id=el.id,v=el.value,pos=el.selectionStart;map[id](v);render();const n=$(id);if(n){n.focus();n.setSelectionRange(pos,pos)}}});
+document.addEventListener("input",e=>{const el=e.target;if(page==="daily"&&["planNote","planTomorrow","startWords","endWords"].includes(el.id)){updateNetPreview();clearTimeout(dailyTimer);dailyTimer=setTimeout(()=>{dailyTimer=null;saveDailyFields()},250);return}const map={projectQuery:v=>projectQuery=v,paperQuery:v=>paperQuery=v,reviewQuery:v=>reviewQuery=v,awardQuery:v=>awardQuery=v,litQuery:v=>litQuery=v,counselQuery:v=>counselQuery=v};if(map[el.id]){const id=el.id,v=el.value,pos=el.selectionStart;map[id](v);render();const n=$(id);if(n){n.focus();n.setSelectionRange(pos,pos)}}});
 document.addEventListener("submit",async e=>{if(e.target.id==="vaultForm"){e.preventDefault();if(vaultBusy)return;const form=new FormData(e.target),pw=String(form.get("password")||"");const submit=e.target.querySelector("button");submit.disabled=true;try{const existing=state.workspace.counselVault;if(existing){vaultSalt=from64(existing.salt);vaultKey=await derive(pw,vaultSalt);const bytes=await crypto.subtle.decrypt({name:"AES-GCM",iv:from64(existing.iv)},vaultKey,from64(existing.cipher));const contents=JSON.parse(decoder.decode(bytes));vault={cases:array(contents.cases),sessions:array(contents.sessions),growth:array(contents.growth)};}else{if(pw.length<8||pw!==form.get("confirm"))throw Error("请确认密码一致，且至少 8 位");vaultSalt=crypto.getRandomValues(new Uint8Array(16));vaultKey=await derive(pw,vaultSalt);vault={cases:[],sessions:[],growth:[]};if(!await saveVault())throw Error("无法保存加密记录")}render()}catch(err){vault=null;vaultKey=null;vaultSalt=null;toast(state.workspace.counselVault?"密码不正确或无法解密。":err.message);submit.disabled=false}}});
 $("editorForm").addEventListener("submit",async e=>{e.preventDefault();const callback=editorCallback;if(!callback)return;const submit=$("editorForm").querySelector('button[type="submit"]');submit.disabled=true;try{const values=Object.fromEntries(new FormData(e.target));await callback(values);$("editor").close()}catch(err){toast(err.message||"未能保存")}finally{submit.disabled=false}});$("closeEditor").onclick=$("cancelEditor").onclick=()=>$("editor").close();$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
 function showApp(){$("login").hidden=true;$("app").hidden=false;$("dateLabel").textContent=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"short"});navigate("overview")}
