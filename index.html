@@ -213,6 +213,7 @@ h1{font-size:28px;letter-spacing:.5px}
 .award-card h3{color:#A9576B}
 .award-card:nth-child(even) h3{color:#B36B3F}
 
+.field input[readonly]{background:#F1ECF5;color:#634D73;border-color:#D9C9E4;font-weight:700}
 </style>
 </head>
 <body>
@@ -224,7 +225,7 @@ h1{font-size:28px;letter-spacing:.5px}
   <div class="victory-card">
     <div class="victory-badge">✦ XU · PERSONAL WORKSPACE</div>
     <div class="victory-title">小许个人工作站</div>
-    <div class="victory-sub">Xu’s Personal Workspace · 路远，终达<br>今天推进一点，未来就离完成更近一点。</div>
+    <div class="victory-sub">Xu’s Personal Workspace · 路远，终达</div>
     <form id="loginForm">
       <label class="login-label" for="loginPassword">进入工作站</label>
       <div class="password-wrap">
@@ -247,7 +248,7 @@ h1{font-size:28px;letter-spacing:.5px}
     <div class="bottom"><div>数据保存在当前浏览器</div><div id="saveIndicator" aria-live="polite">—</div><button class="btn" id="lockBtn">锁定工作站</button></div>
   </aside>
   <div class="main">
-    <header class="topbar"><div class="row"><button id="menuBtn" class="btn mobile-nav">菜单</button><div><div class="crumb">小许工作站 / 工作台</div><h3 id="currentTitle">工作总览</h3></div></div><div class="row"><span class="small muted" id="dateLabel"></span><button class="btn primary" data-nav="daily">＋ 今日计划</button></div></header>
+    <header class="topbar"><div class="row"><button id="menuBtn" class="btn mobile-nav">菜单</button><div><div class="crumb">小许工作站</div><h3 id="currentTitle">工作总览</h3></div></div><div class="row"><span class="small muted" id="dateLabel"></span><button class="btn primary" data-nav="daily">＋ 今日计划</button></div></header>
     <main id="content" class="content"></main>
   </div>
 </div>
@@ -545,7 +546,50 @@ function openPaper(id,preset="构思"){
 }
 function openBook(id){const old=state.workspace.books.find(x=>x.id===id)||{};editor(id?"编辑著作":"新增著作",[...bibliographyFields(old,"book"),field("stage","出版状态",old.stage||"已出版","select",BOOK_STAGES),field("published","出版日期",old.published,"date"),field("projectId","所属项目",old.projectId,"select",projectOptions(old.projectId)),field("role","本人署名 / 角色",old.role),field("note","备注",old.note,"textarea",[],true)],v=>{v.doi=cleanDoi(v.doi)||v.doi;upsert(state.workspace.books,old.id,v);persist();render()});setupPublicationEditor("book")}
 function openSoftware(id){const old=state.workspace.software.find(x=>x.id===id)||{};editor(id?"编辑软件著作权":"新增软件著作权",[field("title","软件名称",old.title,"text",[],true,true),field("holders","著作权人",old.holders,"textarea",[],true),field("version","软件版本",old.version),field("registrationNo","登记号",old.registrationNo),field("registrationDate","登记日期",old.registrationDate,"date"),field("stage","状态",old.stage||"已登记","select",SOFTWARE_STAGES),field("projectId","所属项目",old.projectId,"select",projectOptions(old.projectId)),field("note","证书有关信息 / 备注",old.note,"textarea",[],true)],v=>{upsert(state.workspace.software,old.id,v);persist();render()})}
-function openReview(id){const old=state.workspace.reviews.find(x=>x.id===id)||{};editor(id?"编辑审稿任务":"新增期刊审稿",[field("journal","期刊名称",old.journal,"text",[],true,true),field("manuscriptId","稿件编号",old.manuscriptId),field("round","审稿轮次",old.round||"第1轮"),field("title","论文题目（选填）",old.title,"textarea",[],true),field("invited","受邀日期",old.invited||today(),"date"),field("accepted","接受邀请日期",old.accepted,"date"),field("deadline","审稿截止日期",old.deadline,"date"),field("submitted","提交审稿日期",old.submitted,"date"),field("status","审稿状态",old.status||"待回复","select",REVIEW_STAGES),field("recommendation","审稿建议",old.recommendation||"","select",["","接收","小修","大修","拒稿","其他"]),field("note","审稿工作备注",old.note,"textarea",[],true)],v=>{upsert(state.workspace.reviews,old.id,v);persist();render()})}
+function reviewDateUTC(v){
+ const str=String(v||"");if(!/^\d{4}-\d{2}-\d{2}$/.test(str))return null;
+ const d=new Date(str+"T00:00:00Z");return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===str?d:null;
+}
+function validReviewDays(v){const n=number(v);return n!==null&&Number.isInteger(n)&&n>=1&&n<=36500?n:null}
+function calculateReviewDeadline(accepted,days){
+ const d=reviewDateUTC(accepted),n=validReviewDays(days);if(!d||n===null)return "";
+ d.setUTCDate(d.getUTCDate()+n);const result=d.toISOString().slice(0,10);return result.length===10?result:"";
+}
+function reviewDuration(x){
+ const saved=validReviewDays(x.reviewDays);if(saved!==null)return saved;
+ const a=reviewDateUTC(x.accepted),b=reviewDateUTC(x.deadline);return a&&b?validReviewDays((b-a)/86400000):null;
+}
+function openReview(id){
+ const old=state.workspace.reviews.find(x=>x.id===id)||{},accepted=old.accepted||(id?"":today()),days=reviewDuration(old),deadline=calculateReviewDeadline(accepted,days)||old.deadline||"";
+ editor(id?"编辑审稿任务":"新增期刊审稿",[
+  field("journal","期刊名称",old.journal,"text",[],true,true),
+  field("manuscriptId","稿件编号",old.manuscriptId),
+  field("round","审稿轮次",old.round||"第1轮"),
+  field("title","论文题目（选填）",old.title,"textarea",[],true),
+  field("accepted","接受邀请日期",accepted,"date",[],false,!id),
+  field("reviewDays","审稿天数（自然日）",days??"","number",[],false,!id),
+  field("deadline","截止日期（自动计算）",deadline,"date"),
+  field("status","审稿状态",old.status||"待审稿","select",REVIEW_STAGES),
+  field("recommendation","审稿建议",old.recommendation||"","select",["","接收","小修","大修","拒稿","其他"]),
+  field("note","审稿工作备注",old.note,"textarea",[],true)
+ ],v=>{
+  const calculated=calculateReviewDeadline(v.accepted,v.reviewDays),n=validReviewDays(v.reviewDays);
+  const unchanged=!!id&&String(v.accepted||"")===String(accepted||"")&&String(v.reviewDays||"")===String(days??"");
+  if(!calculated&&!unchanged)throw Error("请选择接受邀请日期，并填写大于 0 的整数审稿天数。");
+  const record={...v,reviewDays:n,deadline:calculated||deadline};
+  // 不删除旧记录的受邀日期、提交日期等原始字段；仅在首次标记已提交时记录提交日。
+  if(record.status==="已提交"&&old.status!=="已提交"&&!old.submitted)record.submitted=today();
+  const backup=clone(state.workspace.reviews);
+  upsert(state.workspace.reviews,old.id,record);
+  if(!persist(true)){state.workspace.reviews=backup;throw Error("本地保存失败，请保留此窗口并检查浏览器存储。")}
+  toast("审稿记录已保存");render();
+ });
+ const dateInput=formField("accepted"),dayInput=formField("reviewDays"),deadlineInput=formField("deadline");
+ dayInput.min="1";dayInput.max="36500";dayInput.step="1";deadlineInput.readOnly=true;deadlineInput.setAttribute("aria-label","截止日期（根据接受邀请日期及审稿天数自动计算）");
+ const hint=document.createElement("span");hint.className="small muted";hint.textContent="按自然日顺延：接受邀请日期 + 审稿天数";deadlineInput.parentElement.append(hint);
+ const update=()=>{deadlineInput.value=calculateReviewDeadline(dateInput.value,dayInput.value)};
+ dateInput.addEventListener("input",update);dateInput.addEventListener("change",update);dayInput.addEventListener("input",update);dayInput.addEventListener("change",update);
+}
 function openAward(id){const old=state.workspace.awards.find(x=>x.id===id)||{};editor(id?"编辑个人奖励":"新增个人奖励",[field("title","奖励 / 荣誉名称",old.title,"text",[],true,true),field("level","奖励级别",old.level||"校级","select",AWARD_LEVELS),field("grade","获奖等次（如一等奖、优秀奖）",old.grade),field("category","奖励类别",old.category||"其他","select",["科研","教学","教研","心理咨询","综合荣誉","其他"]),field("date","获奖日期",old.date,"date"),field("issuer","授予单位",old.issuer,"text",[],true),field("role","本人排名 / 角色",old.role),field("certificate","证书编号／链接",old.certificate),field("note","备注",old.note,"textarea",[],true)],v=>{upsert(state.workspace.awards,old.id,v);persist();render()})}
 const matchesText=(x,q)=>!q||Object.values(x).filter(v=>typeof v==="string").join(" ").toLowerCase().includes(q);
 function achievementTabs(){return '<div class="tabs achievement-tabs">'+[["papers","已发表论文"],["books","著作"],["software","软件著作权"]].map(([key,label])=>'<button class="'+(achievementTab===key?"active":"")+'" type="button" data-action="achievement-tab" data-id="'+key+'">'+label+"</button>").join("")+"</div>"}
@@ -567,8 +611,8 @@ function renderSubmissions(){
  return head("论文投稿","管理自己的论文从构思、投稿、审理、返修直到接收；标记“已发表”后自动归入科研成果。",btn("＋ 新增投稿记录","new-paper","primary"))+'<div class="grid four" style="margin-bottom:16px">'+metric("撰写 / 待投稿",all.filter(x=>["构思","数据分析","撰写中","修改中","待投稿"].includes(x.stage)).length,"篇","tint-purple")+metric("投稿 / 审理中",all.filter(x=>["已投稿","审稿中","返修已提交"].includes(x.stage)).length,"篇","tint-rose")+metric("待返修",all.filter(x=>x.stage==="待返修").length,"篇","tint-blue")+metric("已接收 / 校样",all.filter(x=>["已接收","校样中"].includes(x.stage)).length,"篇","tint-green")+'</div><div class="panel"><div class="filter" style="margin-bottom:15px"><input id="paperQuery" placeholder="搜索标题、期刊、状态…" value="'+esc(paperQuery)+'"><span class="small muted">共 '+rows.length+' 篇</span></div>'+table(["论文","目标期刊","阶段","投稿日期","截止日期","操作"],rows.map(x=>'<tr><td><strong>'+esc(x.title)+'</strong><div class="small muted">'+esc(getProject(x.projectId))+'</div></td><td>'+esc(x.journal||"—")+'</td><td>'+badge(x.stage)+'</td><td>'+esc(x.submitted||"—")+'</td><td>'+esc(x.deadline||"—")+'</td><td><div class="actions">'+btn("编辑","edit-paper","small",x.id)+btn("删除","delete-paper","small danger",x.id)+'</div></td></tr>'))+'</div>';
 }
 function renderReviews(){
- const q=reviewQuery.toLowerCase(),all=state.workspace.reviews,open=all.filter(x=>["待回复","待审稿","审稿中"].includes(x.status)),done=all.filter(x=>x.status==="已提交"),rows=all.filter(x=>matchesText(x,q)).sort((a,b)=>textValue(b.invited).localeCompare(textValue(a.invited)));
- return head("期刊审稿","独立管理作为审稿人接受的期刊审稿工作。",btn("＋ 新增审稿任务","new-review","primary"))+'<div class="grid three" style="margin-bottom:16px">'+metric("待处理审稿",open.length,"项","tint-purple")+metric("已提交意见",done.length,"项","tint-green")+metric("本年已提交",done.filter(x=>textValue(x.submitted).startsWith(today().slice(0,4))).length,"项","tint-blue")+'</div><div class="panel"><div class="filter" style="margin-bottom:15px"><input id="reviewQuery" placeholder="搜索期刊、稿件编号、标题…" value="'+esc(reviewQuery)+'"><span class="small muted">共 '+rows.length+' 项</span></div>'+table(["期刊 / 稿件","轮次","截止日期","状态","审稿建议","提交日期","操作"],rows.map(x=>'<tr><td><strong>'+esc(x.journal)+'</strong><div class="small muted">'+esc([x.manuscriptId,x.title].filter(Boolean).join(" · "))+'</div></td><td>'+esc(x.round||"—")+'</td><td>'+esc(x.deadline||"—")+'</td><td>'+badge(x.status,x.status==="已提交"?"green":"")+'</td><td>'+esc(x.recommendation||"—")+'</td><td>'+esc(x.submitted||"—")+'</td><td><div class="actions">'+btn("编辑","edit-review","small",x.id)+btn("删除","delete-review","small danger",x.id)+'</div></td></tr>'))+'</div>';
+ const q=reviewQuery.toLowerCase(),all=state.workspace.reviews,open=all.filter(x=>["待回复","待审稿","审稿中"].includes(x.status)),done=all.filter(x=>x.status==="已提交"),rows=all.filter(x=>matchesText(x,q)).sort((a,b)=>textValue(b.accepted||b.invited).localeCompare(textValue(a.accepted||a.invited)));
+ return head("期刊审稿","独立管理作为审稿人接受的期刊审稿工作。",btn("＋ 新增审稿任务","new-review","primary"))+'<div class="grid three" style="margin-bottom:16px">'+metric("待处理审稿",open.length,"项","tint-purple")+metric("已提交意见",done.length,"项","tint-green")+metric("本年已提交",done.filter(x=>textValue(x.submitted).startsWith(today().slice(0,4))).length,"项","tint-blue")+'</div><div class="panel"><div class="filter" style="margin-bottom:15px"><input id="reviewQuery" placeholder="搜索期刊、稿件编号、标题…" value="'+esc(reviewQuery)+'"><span class="small muted">共 '+rows.length+' 项</span></div>'+table(["期刊 / 稿件","轮次","接受邀请日期","审稿天数","截止日期","状态","审稿建议","操作"],rows.map(x=>'<tr><td><strong>'+esc(x.journal)+'</strong><div class="small muted">'+esc([x.manuscriptId,x.title].filter(Boolean).join(" · "))+'</div></td><td>'+esc(x.round||"—")+'</td><td>'+esc(x.accepted||"—")+'</td><td>'+esc(reviewDuration(x)===null?"—":reviewDuration(x)+" 天")+'</td><td>'+esc(x.deadline||"—")+'</td><td>'+badge(x.status,x.status==="已提交"?"green":"")+'</td><td>'+esc(x.recommendation||"—")+'</td><td><div class="actions">'+btn("编辑","edit-review","small",x.id)+btn("删除","delete-review","small danger",x.id)+'</div></td></tr>'))+'</div>';
 }
 function renderAwards(){
  const q=awardQuery.toLowerCase(),all=state.workspace.awards,rows=all.filter(x=>matchesText(x,q)).sort((a,b)=>textValue(b.date).localeCompare(textValue(a.date)));
